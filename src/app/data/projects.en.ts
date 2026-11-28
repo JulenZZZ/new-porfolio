@@ -71,34 +71,34 @@ export const projectsEn: Project[] = [
     featured: true,
   },
   {
-    slug: 'medical-app',
-    title: 'Medical Appointment APP',
+    slug: 'yourmed',
+    title: 'YourMed',
     tagline: {
-      pl: 'Prosty w zarządzaniu aplikacja medyczna.',
-      en: 'Simple medical appointment app.',
+      pl: 'Platforma full-stack do rezerwacji wizyt medycznych i zarządzania terminarzem.',
+      en: 'Full-stack medical appointment and scheduling platform.',
     },
     description: {
-      pl: 'Prosta aplikacja medyczna, łatwa w zarządzaniu.\n\nZbudowana w Angularze, JavaScripcie, HTML i CSS.',
-      en: 'A simple medical appointment app that is easy to manage.\n\nBuilt with Angular, JavaScript, HTML and CSS.',
+      pl: 'YourMed to kompletna platforma full-stack do rezerwacji wizyt medycznych i zarządzania terminarzem. Pacjenci umawiają wizyty stacjonarne i online u zweryfikowanych specjalistów.\n\nZbudowana w Angularze i .NET, wdrożona na Vercel i Microsoft Azure.',
+      en: 'YourMed is a full-stack medical appointment and scheduling platform. Patients book in-person and online consultations with verified specialists.\n\nBuilt with Angular and .NET, deployed on Vercel and Microsoft Azure.',
     },
-    tech: ['Angular', 'JavaScript', 'HTML', 'CSS'],
+    tech: ['Angular', '.NET', 'Vercel', 'Azure'],
     year: 2024,
     role: { pl: 'Programista full-stack', en: 'Full-stack developer' },
-    thumbnail: 'https://ga26ooe7xfe4jqt7.public.blob.vercel-storage.com/medical.webp',
+    thumbnail: '/projects/yourmed.webp',
     thumbnailAlt: {
-      pl: 'Zrzut ekranu aplikacji medycznej',
-      en: 'Screenshot of the medical app',
+      pl: 'Zrzut ekranu strony głównej YourMed',
+      en: 'Screenshot of the YourMed home page',
     },
     images: [
       {
-        src: 'https://ga26ooe7xfe4jqt7.public.blob.vercel-storage.com/medical.webp',
+        src: '/projects/yourmed.webp',
         alt: {
-          pl: 'Zrzut ekranu aplikacji medycznej',
-          en: 'Screenshot of the medical app',
+          pl: 'Zrzut ekranu strony głównej YourMed',
+          en: 'Screenshot of the YourMed home page',
         },
       },
     ],
-    links: {},
+    links: { live: 'https://yourmed-phi.vercel.app/' },
     featured: true,
   },
   {

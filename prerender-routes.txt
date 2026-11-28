@@ -4,7 +4,7 @@
 /pl/kontakt
 /pl/portfolio/todo-list-app
 /pl/portfolio/choreographer-website
-/pl/portfolio/car-store
+/pl/portfolio/yourmed
 /pl/portfolio/job-portal
 /en
 /en/about
@@ -12,5 +12,5 @@
 /en/contact
 /en/portfolio/todo-list-app
 /en/portfolio/choreographer-website
-/en/portfolio/car-store
+/en/portfolio/yourmed
 /en/portfolio/job-portal
