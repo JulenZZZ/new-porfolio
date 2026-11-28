@@ -12,6 +12,7 @@ import { LanguageService } from '../../core/language.service';
 import { SeoService } from '../../core/seo.service';
 import { PortfolioService } from '../../services/portfolio.service';
 import { textIn } from '../../models/lang';
+import { ProjectImage } from '../../models/project';
 import { pageUrl, projectUrl } from '../../i18n/routes.i18n';
 import { environment } from '../../../environments/environment';
 import { CtaBlock } from '../../shared/cta-block';
@@ -39,7 +40,7 @@ const siteUrl = environment.siteUrl;
           <h1>{{ p.title }}</h1>
           @if (p.links.live; as live) {
             <p class="live-link">
-              <a class="text-link" [href]="live" target="_blank" rel="noopener noreferrer">{{
+              <a class="btn-primary" [href]="live" target="_blank" rel="noopener noreferrer">{{
                 t('project.visitSite')
               }}</a>
             </p>
@@ -58,12 +59,16 @@ const siteUrl = environment.siteUrl;
 
         <section class="description" aria-labelledby="desc-title" appReveal>
           <h2 id="desc-title" class="visually-hidden">{{ p.title }}</h2>
-          <p>{{ description() }}</p>
+          @for (paragraph of paragraphs(); track $index) {
+            <p>{{ paragraph }}</p>
+          }
         </section>
 
         <section class="gallery-wrap" aria-labelledby="gallery-title" appReveal>
           <h2 id="gallery-title">{{ t('project.galleryTitle') }}</h2>
-          <p class="hint">{{ t('project.galleryHint') }}</p>
+          @if (p.images.length > 1) {
+            <p class="hint">{{ t('project.galleryHint') }}</p>
+          }
           <div
             class="gallery"
             role="region"
@@ -79,7 +84,12 @@ const siteUrl = environment.siteUrl;
                   [class.active]="i === activeImage()"
                   [attr.aria-hidden]="i !== activeImage()"
                 >
-                  <app-placeholder-art [src]="img.src" [alt]="imgAlt(i)" monogram="JZ" ratio="16 / 10" />
+                  <app-placeholder-art
+                    [src]="img.src"
+                    [alt]="imgAlt(i)"
+                    monogram="JZ"
+                    [ratio]="imageRatio(img)"
+                  />
                 </figure>
               }
             </div>
@@ -105,7 +115,7 @@ const siteUrl = environment.siteUrl;
             </a>
           }
           @if (neighbors().next; as next) {
-            <a class="neighbor" [href]="projectHref(next.slug)">
+            <a class="neighbor neighbor--next" [href]="projectHref(next.slug)">
               <span>{{ t('project.nextProject') }}</span>
               <strong>{{ next.title }}</strong>
             </a>
@@ -129,157 +139,183 @@ const siteUrl = environment.siteUrl;
       }
     </main>
   `,
-  styles: [
-    `
-      .detail {
-        max-width: 720px;
-        margin: 0 auto;
-        padding: 0 1.5rem;
-      }
-      .back {
-        padding-top: clamp(4.5rem, 9vw, 8.5rem);
-      }
-      .back a,
-      .text-link {
-        color: var(--teal-deep, #14667e);
-        font-weight: 600;
-      }
-      .eyebrow {
-        font-family: ui-monospace, monospace;
-        font-size: 0.75rem;
-        text-transform: uppercase;
-        letter-spacing: 0.14em;
-        color: var(--teal-deep, #14667e);
-      }
-      h1 {
-        font-size: clamp(2rem, 4.5vw, 3.25rem);
-        margin: 0.5rem 0;
-      }
-      .live-link {
-        margin: 0 0 0.75rem;
-      }
-      .live-link a {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-      }
-      .lead {
-        font-size: 1.125rem;
-        line-height: 1.7;
-        color: var(--muted, #5c6570);
-      }
-      .tech ul {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.375rem;
-        list-style: none;
-        margin: 0;
-        padding: 0;
-      }
-      .tech li {
-        border: 1px solid var(--line, rgba(22, 26, 29, 0.1));
-        border-radius: 999px;
-        padding: 0.375rem 0.875rem;
-        min-height: 44px;
-        display: inline-flex;
-        align-items: center;
-      }
-      .description p {
-        line-height: 1.65;
-      }
-      .gallery {
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        border-radius: 10px;
-      }
-      .gallery:focus-visible {
-        outline: 2px solid var(--teal, #1d809f);
-        outline-offset: 2px;
-      }
-      .track {
-        display: flex;
-        gap: 1rem;
-        transition: opacity 300ms var(--ease-out, ease-out);
-      }
-      .slide {
-        flex: 0 0 100%;
-        scroll-snap-align: start;
-        margin: 0;
-      }
-      .gallery-nav {
-        display: flex;
-        align-items: center;
-        gap: 1rem;
-        justify-content: center;
-      }
-      .gallery-nav button {
-        min-width: 44px;
-        min-height: 44px;
-        border-radius: 999px;
-        border: 1px solid var(--line, rgba(22, 26, 29, 0.1));
-        background: transparent;
-        cursor: pointer;
-        font-size: 1.125rem;
-      }
+  styles: `
+    .detail {
+      max-width: var(--container-narrow);
+      margin: 0 auto;
+      padding: 0 var(--space-6);
+    }
+    .back {
+      padding-top: var(--section-rhythm);
+      margin-bottom: var(--space-10);
+    }
+    .back a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .masthead {
+      padding-bottom: var(--space-12);
+      border-bottom: 1px solid var(--line);
+    }
+    h1 {
+      margin: var(--space-3) 0 var(--space-6);
+    }
+    .live-link {
+      margin-bottom: var(--space-8);
+    }
+    .lead {
+      font-size: var(--text-lead);
+      line-height: var(--leading-lead);
+      color: var(--muted);
+    }
+    section {
+      margin-top: var(--space-16);
+    }
+    section h2 {
+      margin-bottom: var(--space-6);
+    }
+    section h2::before {
+      content: '';
+      display: block;
+      width: var(--space-10);
+      height: 3px;
+      margin-bottom: var(--space-4);
+      border-radius: var(--radius-pill);
+      background: var(--ember);
+    }
+    .tech ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      list-style: none;
+      padding: 0;
+    }
+    .tech li {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: var(--space-2) var(--space-4);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      font-family: var(--font-mono);
+      font-size: 0.875rem;
+    }
+    .tech li::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--teal);
+    }
+    .description {
+      padding: var(--space-8);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--teal);
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+    }
+    .description p {
+      max-width: none;
+    }
+    .description p + p {
+      margin-top: var(--space-6);
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .hint {
+      margin-bottom: var(--space-4);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    .gallery {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      border-radius: var(--radius-card);
+      box-shadow: var(--shadow-soft);
+    }
+    .gallery:focus-visible {
+      outline: var(--focus-ring);
+      outline-offset: var(--focus-offset);
+    }
+    .track {
+      display: flex;
+      gap: var(--space-4);
+    }
+    .slide {
+      flex: 0 0 100%;
+      scroll-snap-align: start;
+    }
+    .gallery-nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      margin: var(--space-6) auto 0;
+    }
+    .gallery-nav button {
+      min-width: 44px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .neighbors {
+      display: grid;
+      gap: var(--space-4);
+      margin-top: var(--space-20);
+      padding-top: var(--space-8);
+      border-top: 1px solid var(--line);
+    }
+    .neighbor {
+      display: block;
+      padding: var(--space-5) var(--space-6);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      background: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      transition:
+        border-color var(--dur-fast) var(--ease-out),
+        transform var(--dur-fast) var(--ease-out);
+    }
+    .neighbor:hover,
+    .neighbor:focus-visible {
+      border-color: var(--teal);
+      transform: translateY(-2px);
+    }
+    .neighbor span {
+      color: var(--teal-deep);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+    .neighbor strong {
+      display: block;
+      margin-top: var(--space-2);
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: var(--text-h3);
+    }
+    @media (min-width: 640px) {
       .neighbors {
-        display: grid;
-        gap: 1rem;
-        grid-template-columns: 1fr;
-        margin-top: 3rem;
-        border-top: 1px solid var(--line, rgba(22, 26, 29, 0.1));
-        padding-top: 1.5rem;
+        grid-template-columns: 1fr 1fr;
       }
-      @media (min-width: 640px) {
-        .neighbors {
-          grid-template-columns: 1fr 1fr;
-        }
+      .neighbor--next {
+        grid-column: 2;
+        text-align: right;
       }
-      .neighbor {
-        display: block;
-        text-decoration: none;
-        color: inherit;
-        min-height: 44px;
-      }
-      .neighbor span {
-        color: var(--teal-deep, #14667e);
-        font-size: 0.875rem;
-        font-weight: 600;
-      }
-      .neighbor strong {
-        display: block;
-      }
-      .not-found {
-        padding: clamp(4.5rem, 9vw, 8.5rem) 0;
-        text-align: center;
-      }
-      .btn-ghost {
-        display: inline-flex;
-        align-items: center;
-        min-height: 44px;
-        padding: 0.625rem 1.25rem;
-        border-radius: 999px;
-        border: 1px solid var(--line, rgba(22, 26, 29, 0.1));
-        color: var(--ink, #161a1d);
-        text-decoration: none;
-        font-weight: 600;
-      }
-      .visually-hidden {
-        position: absolute;
-        width: 1px;
-        height: 1px;
-        overflow: hidden;
-        clip: rect(0 0 0 0);
-      }
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          animation-duration: 0.01ms !important;
-          transition-duration: 0.01ms !important;
-        }
-      }
-    `,
-  ],
+    }
+    .not-found {
+      padding: var(--section-rhythm) 0;
+      text-align: center;
+    }
+  `,
 })
 export class ProjectDetailPage {
   private readonly store = inject(PortfolioService);
@@ -303,6 +339,8 @@ export class ProjectDetailPage {
     const p = this.project();
     return p ? textIn(this.effLang(), p.description) : '';
   });
+  /** `\n\n` in the data separates paragraphs. */
+  protected readonly paragraphs = computed(() => this.description().split('\n\n'));
   protected readonly roleText = computed(() => {
     const p = this.project();
     return p ? textIn(this.effLang(), p.role) : '';
@@ -371,6 +409,11 @@ export class ProjectDetailPage {
 
   protected yearRole(year: number, role: string): string {
     return `${year} · ${role}`;
+  }
+
+  /** Frame matches the screenshot so nothing is cropped; 16:10 if unsized. */
+  protected imageRatio(img: ProjectImage): string {
+    return img.width && img.height ? `${img.width} / ${img.height}` : '16 / 10';
   }
 
   protected imgAlt(i: number): string {

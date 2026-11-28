@@ -33,6 +33,8 @@ export const projectsEn: Project[] = [
     images: [
       {
         src: '/projects/yourmed.webp',
+        width: 1400,
+        height: 618,
         alt: {
           pl: 'Zrzut ekranu strony głównej YourMed',
           en: 'Screenshot of the YourMed home page',
@@ -68,6 +70,8 @@ export const projectsEn: Project[] = [
     images: [
       {
         src: 'https://ga26ooe7xfe4jqt7.public.blob.vercel-storage.com/todo (1).webp',
+        width: 1000,
+        height: 455,
         alt: {
           pl: 'Zrzut ekranu aplikacji To-Do List',
           en: 'Screenshot of the To-Do List app',
@@ -103,6 +107,8 @@ export const projectsEn: Project[] = [
     images: [
       {
         src: 'https://ga26ooe7xfe4jqt7.public.blob.vercel-storage.com/mena.webp',
+        width: 800,
+        height: 366,
         alt: {
           pl: 'Zrzut ekranu strony choreografa',
           en: 'Screenshot of the choreographer website',

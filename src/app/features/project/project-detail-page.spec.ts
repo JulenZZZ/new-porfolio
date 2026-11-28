@@ -46,6 +46,30 @@ describe('ProjectDetailPage', () => {
     ).toBeGreaterThan(50);
   });
 
+  const frames = [
+    ['yourmed', '1400 / 618'],
+    ['todo-list-app', '1000 / 455'],
+    ['choreographer-website', '800 / 366'],
+    ['job-portal', '16 / 10'],
+  ];
+
+  for (const [slug, ratio] of frames) {
+    it(`sizes the gallery frame of ${slug} to ${ratio}`, () => {
+      const frame = setup(slug).nativeElement.querySelector('.gallery .placeholder-art');
+      expect(frame.style.aspectRatio).toBe(ratio);
+    });
+  }
+
+  it('renders each description paragraph separately', () => {
+    const paragraphs = setup('yourmed').nativeElement.querySelectorAll('.description p');
+    expect(paragraphs.length).toBe(2);
+    expect(paragraphs[1].textContent).toContain('Built with Angular');
+  });
+
+  it('hides the arrow-key hint when there is a single image', () => {
+    expect(setup('yourmed').nativeElement.querySelector('.gallery-wrap .hint')).toBeNull();
+  });
+
   it('renders a single-image gallery without arrow buttons', () => {
     const fixture = setup('todo-list-app');
     const region = fixture.nativeElement.querySelector('[aria-roledescription="carousel"]');
