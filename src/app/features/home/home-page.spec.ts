@@ -36,6 +36,28 @@ describe('HomePage', () => {
     expect(h1.querySelector('.name-gradient').textContent).toContain('Julen Zulaika');
   });
 
+  const greetings = [
+    ['pl', 'Cześć, jestem'],
+    ['en', "Hi, I'm"],
+    ['es', 'Hola, soy'],
+  ] as const;
+
+  for (const [lang, greeting] of greetings) {
+    it(`greets in ${lang}`, () => {
+      languages.use(lang);
+      const localized = TestBed.createComponent(HomePage);
+      localized.detectChanges();
+      expect(localized.nativeElement.querySelector('#hero-name').textContent).toContain(greeting);
+    });
+  }
+
+  it('declares a Spanish hreflang alternate', () => {
+    const alternates = seoSpy.setAlternates.calls.mostRecent().args[0];
+    expect(alternates).toContain(
+      jasmine.objectContaining({ lang: 'es', href: jasmine.stringMatching(/\/es$/) }),
+    );
+  });
+
   it('renders a 12-item grouped skills strip', () => {
     const badges = fixture.nativeElement.querySelectorAll('.skill-badge');
     expect(badges.length).withContext('12 skills').toBe(12);

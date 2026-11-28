@@ -35,6 +35,13 @@ describe('LanguageSwitcher', () => {
     expect(link?.getAttribute('href')).toBe('/en/about');
   });
 
+  it('offers the same page in Spanish with its full name', () => {
+    const link = fixture.nativeElement.querySelector('a[hreflang="es"]') as HTMLAnchorElement;
+    expect(link?.getAttribute('href')).toBe('/es/sobre-mi');
+    expect(link?.textContent?.trim()).toBe('Español');
+    expect(link?.getAttribute('lang')).toBe('es');
+  });
+
   it('navigates to the same page without reload on click', async () => {
     const link = fixture.nativeElement.querySelector('a[hreflang="en"]') as HTMLAnchorElement;
     link.click();

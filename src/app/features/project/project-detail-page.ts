@@ -334,6 +334,7 @@ export class ProjectDetailPage {
           this.seo.setAlternates([
             { lang: 'pl', href: `${siteUrl}${projectUrl('pl', p.slug)}` },
             { lang: 'en', href: `${siteUrl}${projectUrl('en', p.slug)}` },
+            { lang: 'es', href: `${siteUrl}${projectUrl('es', p.slug)}` },
             { lang: 'x-default', href: `${siteUrl}${projectUrl('pl', p.slug)}` },
           ]);
           this.seo.setJsonLd({
@@ -348,8 +349,8 @@ export class ProjectDetailPage {
           });
         } else {
           this.seo.build({
-            title: lang === 'pl' ? 'Nie znaleziono · Julen Zulaika' : 'Not found · Julen Zulaika',
-            description: lang === 'pl' ? 'Nie znaleziono projektu.' : 'Project not found.',
+            title: { pl: 'Nie znaleziono', en: 'Not found', es: 'No encontrado' }[lang] + ' · Julen Zulaika',
+            description: { pl: 'Nie znaleziono projektu.', en: 'Project not found.', es: 'Proyecto no encontrado.' }[lang],
             canonical: `${siteUrl}${pageUrl(lang, 'portfolio')}`,
             ogImage: `${siteUrl}/og-default.png`,
             ogImageAlt: 'Julen Zulaika — portfolio',
@@ -359,6 +360,7 @@ export class ProjectDetailPage {
           this.seo.setAlternates([
             { lang: 'pl', href: `${siteUrl}${pageUrl('pl', 'portfolio')}` },
             { lang: 'en', href: `${siteUrl}${pageUrl('en', 'portfolio')}` },
+            { lang: 'es', href: `${siteUrl}${pageUrl('es', 'portfolio')}` },
             { lang: 'x-default', href: `${siteUrl}${pageUrl('pl', 'portfolio')}` },
           ]);
         }

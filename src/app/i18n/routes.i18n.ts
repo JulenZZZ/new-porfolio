@@ -2,9 +2,9 @@
    same-page language switching (plan §5, §14). Project slugs stay
    language-neutral (identifiers, one URL per project). */
 
-export type Lang = 'pl' | 'en';
+export type Lang = 'pl' | 'en' | 'es';
 
-export const SUPPORTED_LANGS: readonly Lang[] = ['pl', 'en'];
+export const SUPPORTED_LANGS: readonly Lang[] = ['pl', 'en', 'es'];
 
 /** Default language: owner lives/works in Poland (plan §14). */
 export const DEFAULT_LANG: Lang = 'pl';
@@ -12,25 +12,26 @@ export const DEFAULT_LANG: Lang = 'pl';
 export const OG_LOCALE: Record<Lang, string> = {
   pl: 'pl_PL',
   en: 'en_US',
+  es: 'es_ES',
 } as const;
 
 export type LocalizedPage = 'about' | 'contact';
 
 /** Localized path segments per page (home + portfolio slugs are identical). */
 export const PAGE_SLUGS: Record<LocalizedPage, Record<Lang, string>> = {
-  about: { pl: 'o-mnie', en: 'about' },
-  contact: { pl: 'kontakt', en: 'contact' },
+  about: { pl: 'o-mnie', en: 'about', es: 'sobre-mi' },
+  contact: { pl: 'kontakt', en: 'contact', es: 'contacto' },
 } as const;
 
 export function isLang(value: string | null | undefined): value is Lang {
-  return value === 'pl' || value === 'en';
+  return value === 'pl' || value === 'en' || value === 'es';
 }
 
 /** Reverse-lookup: localized segment → page key (null when not localized). */
 export function pageFromSlug(slug: string): LocalizedPage | null {
   for (const page of Object.keys(PAGE_SLUGS) as LocalizedPage[]) {
     const entry = PAGE_SLUGS[page];
-    if (entry.pl === slug || entry.en === slug) return page;
+    if (Object.values(entry).includes(slug)) return page;
   }
   return null;
 }

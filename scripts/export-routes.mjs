@@ -15,12 +15,12 @@ const envSrc = readFileSync(`${ROOT}src/environments/environment.ts`, 'utf8');
 const siteUrl = envSrc.match(/siteUrl:\s*'([^']+)'/)?.[1];
 if (!siteUrl) throw new Error('siteUrl not found in environment.ts');
 
-const LANGS = ['pl', 'en'];
+const LANGS = ['pl', 'en', 'es'];
 const pagePaths = {
-  home: { pl: '/pl', en: '/en' },
-  about: { pl: '/pl/o-mnie', en: '/en/about' },
-  portfolio: { pl: '/pl/portfolio', en: '/en/portfolio' },
-  contact: { pl: '/pl/kontakt', en: '/en/contact' },
+  home: { pl: '/pl', en: '/en', es: '/es' },
+  about: { pl: '/pl/o-mnie', en: '/en/about', es: '/es/sobre-mi' },
+  portfolio: { pl: '/pl/portfolio', en: '/en/portfolio', es: '/es/portfolio' },
+  contact: { pl: '/pl/kontakt', en: '/en/contact', es: '/es/contacto' },
 };
 
 const urls = [];

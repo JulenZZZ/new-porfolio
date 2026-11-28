@@ -36,7 +36,7 @@ const siteUrl = environment.siteUrl;
         <div class="hero-copy" appReveal>
           <p class="eyebrow">{{ t('home.eyebrow') }}</p>
           <h1 id="hero-name">
-            Hi, I'm <span class="name-gradient">{{ profile().name }}</span>
+            {{ t('home.greeting') }} <span class="name-gradient">{{ profile().name }}</span>
           </h1>
           <p class="role">{{ role() }}</p>
           <p class="lead">{{ t('home.heroLead') }}</p>
@@ -375,9 +375,11 @@ export class HomePage implements OnInit {
     this.seo.build({
       title: `Julen Zulaika · Full Stack Developer`,
       description:
-        lang === 'pl'
-          ? 'Julen Zulaika — programista full-stack w Krakowie. Angular, TypeScript, nowoczesne aplikacje internetowe. Zobacz portfolio i skontaktuj się.'
-          : 'Julen Zulaika — full-stack developer in Kraków. Angular, TypeScript, modern web apps. Browse the portfolio and get in touch.',
+        {
+          pl: 'Julen Zulaika — programista full-stack w Krakowie. Angular, TypeScript, nowoczesne aplikacje internetowe. Zobacz portfolio i skontaktuj się.',
+          en: 'Julen Zulaika — full-stack developer in Kraków. Angular, TypeScript, modern web apps. Browse the portfolio and get in touch.',
+          es: 'Julen Zulaika, desarrollador full-stack en Cracovia. Angular, TypeScript y aplicaciones web modernas. Mira el portfolio y escríbeme.',
+        }[lang],
       canonical,
       ogImage: `${siteUrl}/og-default.png`,
       ogImageAlt: `${profile.name} — ${role}`,
@@ -386,6 +388,7 @@ export class HomePage implements OnInit {
     this.seo.setAlternates([
       { lang: 'pl', href: `${siteUrl}${pageUrl('pl', 'home')}` },
       { lang: 'en', href: `${siteUrl}${pageUrl('en', 'home')}` },
+      { lang: 'es', href: `${siteUrl}${pageUrl('es', 'home')}` },
       { lang: 'x-default', href: `${siteUrl}${pageUrl('pl', 'home')}` },
     ]);
     this.seo.setJsonLd({

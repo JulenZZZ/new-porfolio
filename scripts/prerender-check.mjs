@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = fileURLToPath(new URL('../dist/julen-website/browser', import.meta.url));
-const JSON_LD_REQUIRED = [/^\/(pl|en)$/, /\/(o-mnie|about)$/, /\/portfolio\/[^/]+$/];
+const JSON_LD_REQUIRED = [/^\/(pl|en|es)$/, /\/(o-mnie|about|sobre-mi)$/, /\/portfolio\/[^/]+$/];
 
 function pages(dir) {
   const out = [];
@@ -38,6 +38,8 @@ for (const page of pages('.')) {
   if (JSON_LD_REQUIRED.some((re) => re.test(page)) && !/application\/ld\+json/.test(html)) {
     missing.push('json-ld');
   }
+  const lang = page.split('/')[1];
+  if (!html.includes(`<html lang="${lang}"`)) missing.push(`html-lang(${lang})`);
   const canonical = html.match(/rel="canonical" href="([^"]+)"/)?.[1];
   if (canonical && !canonical.endsWith(page === '/' ? '/' : page)) {
     missing.push(`canonical-mismatch(${canonical})`);

@@ -1,3 +1,4 @@
+import { PLATFORM_ID } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslateService } from '@ngx-translate/core';
 import { DEFAULT_LANG } from '../i18n/routes.i18n';
@@ -25,6 +26,12 @@ describe('LanguageService', () => {
     expect(service.detect()).toBe('en');
   });
 
+  it('detect() picks Spanish for a Spanish browser', () => {
+    window.localStorage.clear();
+    spyOn(translate, 'getBrowserLang').and.returnValue('es');
+    expect(service.detect()).toBe('es');
+  });
+
   it('detect() falls back to the default for an unsupported browser language', () => {
     window.localStorage.clear();
     spyOn(translate, 'getBrowserLang').and.returnValue('de');
@@ -41,6 +48,19 @@ describe('LanguageService', () => {
     service.use('pl');
     expect(service.currentLang()).toBe('pl');
     expect(document.documentElement.lang).toBe('pl');
+  });
+
+  it('declares <html lang> during prerender without persisting anything', () => {
+    TestBed.resetTestingModule();
+    TestBed.configureTestingModule({
+      providers: [provideTestTranslations(), { provide: PLATFORM_ID, useValue: 'server' }],
+    });
+    window.localStorage.removeItem('jz-lang');
+
+    TestBed.inject(LanguageService).use('es');
+
+    expect(document.documentElement.getAttribute('lang')).toBe('es');
+    expect(window.localStorage.getItem('jz-lang')).toBeNull();
   });
 
   it('detect() honors the persisted choice', () => {

@@ -29,7 +29,7 @@ describe('ProjectDetailPage', () => {
     languages = TestBed.inject(LanguageService);
   });
 
-  function setup(slug: string, lang: 'pl' | 'en' = 'en'): ComponentFixture<ProjectDetailPage> {
+  function setup(slug: string, lang: 'pl' | 'en' | 'es' = 'en'): ComponentFixture<ProjectDetailPage> {
     languages.use(lang);
     params.next(convertToParamMap({ slug }));
     const fixture = TestBed.createComponent(ProjectDetailPage);
@@ -88,6 +88,13 @@ describe('ProjectDetailPage', () => {
     const fixture = setup('yourmed', 'pl');
     const link = fixture.nativeElement.querySelector('.live-link a');
     expect(link.textContent).toContain('Odwiedź stronę');
+  });
+
+  it('shows the project in Spanish', () => {
+    const el = setup('yourmed', 'es').nativeElement;
+    expect(el.querySelector('.live-link a').textContent).toContain('Visitar la web');
+    expect(el.querySelector('.lead').textContent).toContain('citas médicas');
+    expect(seoSpy.build.calls.mostRecent().args[0].canonical).toContain('/es/portfolio/yourmed');
   });
 
   it('shows no live link for a project without a website', () => {

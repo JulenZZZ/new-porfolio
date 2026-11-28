@@ -1,0 +1,102 @@
+import { UiCopy } from '../models/ui-copy';
+
+/** Page-chrome copy (Spanish). */
+export const uiCopyEs: UiCopy = {
+  home: {
+    eyebrow: 'Desarrollador Full Stack · Cracovia',
+    heroLead:
+      'Creo aplicaciones web modernas con Angular, desde interfaces cuidadas hasta back-ends sólidos.',
+    viewWork: 'Ver mi trabajo',
+    getInTouch: 'Contactar',
+    aboutEyebrow: 'Sobre mí',
+    aboutTitle: 'Un desarrollador apasionado por la tecnología',
+    aboutLead:
+      'Nacido en España, afincado en Cracovia. Dos titulaciones oficiales en desarrollo de aplicaciones y ahora dedicado a la web a tiempo completo.',
+    aboutMore: 'Más sobre mí',
+    skillsEyebrow: 'Habilidades',
+    skillsTitle: 'Con qué trabajo',
+    viewAll: 'Ver todos los proyectos',
+    featuredEyebrow: 'Trabajos seleccionados',
+    featuredTitle: 'Proyectos destacados',
+    contactTitle: 'Hablemos',
+    contactBody: 'La forma más rápida de contactarme es por correo: suelo responder en un día.',
+    categoryNames: {
+      frontend: 'Frontend',
+      framework: 'Frameworks',
+      backend: 'Backend',
+      styling: 'Estilos',
+      tooling: 'Herramientas',
+      database: 'Bases de datos',
+    },
+  },
+  about: {
+    eyebrow: 'Sobre mí',
+    title: 'Siempre me ha apasionado la tecnología',
+    para1:
+      'Nací en España, donde obtuve dos titulaciones oficiales: en desarrollo de aplicaciones web y en desarrollo de aplicaciones multiplataforma. Mientras estudiaba, trabajé a tiempo parcial como desarrollador web, y más tarde unas prácticas me trajeron a Cracovia.',
+    para2:
+      'Ahora estoy establecido en Polonia y trabajo como desarrollador full-stack, centrado en las tecnologías web modernas y en seguir creciendo. Me importan las interfaces limpias, el código mantenible y los productos realmente útiles.',
+    educationEyebrow: 'Formación',
+    educationTitle: 'Dos titulaciones, una dirección',
+    diploma1Title: 'Desarrollo de Aplicaciones Web',
+    diploma1Meta: 'Título oficial · España',
+    diploma1Body:
+      'Diseño, desarrollo y mantenimiento de aplicaciones web: frontend, backend y bases de datos.',
+    diploma2Title: 'Desarrollo de Aplicaciones Multiplataforma',
+    diploma2Meta: 'Título oficial · España',
+    diploma2Body:
+      'Desarrollo de aplicaciones de escritorio, móviles y multiplataforma, desde el diseño hasta el despliegue.',
+    krakowEyebrow: 'Cracovia',
+    krakowTitle: 'Afincado en Cracovia',
+    krakowBody:
+      'Después de unas prácticas me mudé a Cracovia (Polonia) y me quedé. Trabajo aquí de forma presencial y colaboro en remoto con toda Europa.',
+    cvLabel: 'Descargar mi CV',
+    ctaTitle: '¿Quieres que trabajemos juntos?',
+    ctaBody: 'La forma más rápida de contactarme es por correo.',
+    ctaSecondary: 'Datos de contacto',
+  },
+  portfolio: {
+    eyebrow: 'Portfolio',
+    title: 'Todos los proyectos',
+    lead: 'Filtra por tecnología. Haz clic en un proyecto para ver los detalles.',
+    all: 'Todos',
+    emptyTitle: 'Todavía no hay proyectos con esta tecnología.',
+    reset: 'Mostrar todos los proyectos',
+    results: (n: number) => (n === 1 ? '1 proyecto' : `${n} proyectos`),
+  },
+  project: {
+    back: '← Volver al portfolio',
+    techTitle: 'Tecnologías',
+    galleryTitle: 'Galería',
+    galleryHint: 'Usa las flechas izquierda y derecha para navegar.',
+    prevImage: 'Imagen anterior',
+    nextImage: 'Imagen siguiente',
+    prevProject: '← Proyecto anterior',
+    nextProject: 'Proyecto siguiente →',
+    contactTitle: '¿Te interesa este proyecto?',
+    contactBody: 'Escríbeme y te cuento más.',
+    contactCta: 'Contactar',
+    notFoundEyebrow: '404',
+    notFoundTitle: 'Proyecto no encontrado',
+    notFoundBody: 'Este proyecto no existe o se ha movido.',
+  },
+  contact: {
+    eyebrow: 'Contacto',
+    title: 'Hablemos',
+    lead: 'La forma más rápida de contactarme es por correo: suelo responder en un día.',
+    writeToMe: 'Escríbeme',
+    copyEmail: 'Copiar dirección de correo',
+    copied: 'Dirección de correo copiada al portapapeles.',
+    availabilityLabel: 'Disponibilidad',
+    cvLabel: 'Descargar mi CV',
+    connectTitle: 'En otros sitios',
+    mailSubject: 'Hola Julen: consulta desde tu web',
+  },
+  notFound: {
+    eyebrow: '404',
+    title: 'Página no encontrada',
+    body: 'Esta página no existe o se ha movido.',
+    home: 'Volver al inicio',
+    portfolio: 'Ver el portfolio',
+  },
+};

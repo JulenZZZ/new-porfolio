@@ -231,11 +231,13 @@ export class AboutPage implements OnInit {
     const profile = this.profile();
     const canonical = `${siteUrl}${pageUrl(lang, 'about')}`;
     this.seo.build({
-      title: lang === 'pl' ? 'O mnie · Julen Zulaika' : 'About · Julen Zulaika',
+      title: { pl: 'O mnie', en: 'About', es: 'Sobre mí' }[lang] + ' · Julen Zulaika',
       description:
-        lang === 'pl'
-          ? 'O mnie: Julen Zulaika, programista full-stack w Krakowie. Dwa dyplomy z tworzenia aplikacji, doświadczenie komercyjne, CV do pobrania.'
-          : 'About Julen Zulaika, full-stack developer in Kraków. Two application-development diplomas, commercial experience, downloadable CV.',
+        {
+          pl: 'O mnie: Julen Zulaika, programista full-stack w Krakowie. Dwa dyplomy z tworzenia aplikacji, doświadczenie komercyjne, CV do pobrania.',
+          en: 'About Julen Zulaika, full-stack developer in Kraków. Two application-development diplomas, commercial experience, downloadable CV.',
+          es: 'Sobre Julen Zulaika, desarrollador full-stack en Cracovia. Dos titulaciones en desarrollo de aplicaciones, experiencia profesional y CV descargable.',
+        }[lang],
       canonical,
       ogImage: `${siteUrl}/og-default.png`,
       ogImageAlt: `${profile.name} — ${textIn(lang, profile.role)}`,
@@ -244,6 +246,7 @@ export class AboutPage implements OnInit {
     this.seo.setAlternates([
       { lang: 'pl', href: `${siteUrl}${pageUrl('pl', 'about')}` },
       { lang: 'en', href: `${siteUrl}${pageUrl('en', 'about')}` },
+      { lang: 'es', href: `${siteUrl}${pageUrl('es', 'about')}` },
       { lang: 'x-default', href: `${siteUrl}${pageUrl('pl', 'about')}` },
     ]);
     this.seo.setJsonLd({

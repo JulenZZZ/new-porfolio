@@ -7,21 +7,25 @@ import { Navigation } from '../models/navigation';
  */
 export const navigationEn: Navigation = {
   items: [
-    { key: 'home', label: { pl: 'Strona główna', en: 'Home' }, path: { pl: '/pl', en: '/en' } },
+    {
+      key: 'home',
+      label: { pl: 'Strona główna', en: 'Home', es: 'Inicio' },
+      path: { pl: '/pl', en: '/en', es: '/es' },
+    },
     {
       key: 'about',
-      label: { pl: 'O mnie', en: 'About' },
-      path: { pl: '/pl/o-mnie', en: '/en/about' },
+      label: { pl: 'O mnie', en: 'About', es: 'Sobre mí' },
+      path: { pl: '/pl/o-mnie', en: '/en/about', es: '/es/sobre-mi' },
     },
     {
       key: 'portfolio',
-      label: { pl: 'Portfolio', en: 'Portfolio' },
-      path: { pl: '/pl/portfolio', en: '/en/portfolio' },
+      label: { pl: 'Portfolio', en: 'Portfolio', es: 'Portfolio' },
+      path: { pl: '/pl/portfolio', en: '/en/portfolio', es: '/es/portfolio' },
     },
     {
       key: 'contact',
-      label: { pl: 'Kontakt', en: 'Contact' },
-      path: { pl: '/pl/kontakt', en: '/en/contact' },
+      label: { pl: 'Kontakt', en: 'Contact', es: 'Contacto' },
+      path: { pl: '/pl/kontakt', en: '/en/contact', es: '/es/contacto' },
     },
   ],
 };

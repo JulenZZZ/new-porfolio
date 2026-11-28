@@ -178,11 +178,13 @@ export class PortfolioPage implements OnInit {
     const lang = this.effLang();
     const canonical = `${siteUrl}${pageUrl(lang, 'portfolio')}`;
     this.seo.build({
-      title: lang === 'pl' ? 'Portfolio · Julen Zulaika' : 'Portfolio · Julen Zulaika',
+      title: 'Portfolio · Julen Zulaika',
       description:
-        lang === 'pl'
-          ? 'Portfolio Julena Zulaiki: aplikacje w Angularze, Vue i ASP.NET. Filtruj projekty według technologii.'
-          : "Julen Zulaika's portfolio: Angular, Vue and ASP.NET projects. Filter projects by technology.",
+        {
+          pl: 'Portfolio Julena Zulaiki: aplikacje w Angularze, Vue i ASP.NET. Filtruj projekty według technologii.',
+          en: "Julen Zulaika's portfolio: Angular, Vue and ASP.NET projects. Filter projects by technology.",
+          es: 'Portfolio de Julen Zulaika: proyectos en Angular, Vue y ASP.NET. Filtra los proyectos por tecnología.',
+        }[lang],
       canonical,
       ogImage: `${siteUrl}/og-default.png`,
       ogImageAlt: 'Julen Zulaika — portfolio',
@@ -191,6 +193,7 @@ export class PortfolioPage implements OnInit {
     this.seo.setAlternates([
       { lang: 'pl', href: `${siteUrl}${pageUrl('pl', 'portfolio')}` },
       { lang: 'en', href: `${siteUrl}${pageUrl('en', 'portfolio')}` },
+      { lang: 'es', href: `${siteUrl}${pageUrl('es', 'portfolio')}` },
       { lang: 'x-default', href: `${siteUrl}${pageUrl('pl', 'portfolio')}` },
     ]);
   }

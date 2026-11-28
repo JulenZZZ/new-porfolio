@@ -219,11 +219,13 @@ export class ContactPage implements OnInit {
     const lang = this.effLang();
     const canonical = `${siteUrl}${pageUrl(lang, 'contact')}`;
     this.seo.build({
-      title: lang === 'pl' ? 'Kontakt · Julen Zulaika' : 'Contact · Julen Zulaika',
+      title: { pl: 'Kontakt', en: 'Contact', es: 'Contacto' }[lang] + ' · Julen Zulaika',
       description:
-        lang === 'pl'
-          ? 'Kontakt: Julen Zulaika, programista full-stack w Krakowie. E-mail, LinkedIn, GitHub i CV.'
-          : 'Contact Julen Zulaika, full-stack developer in Kraków. Email, LinkedIn, GitHub and CV.',
+        {
+          pl: 'Kontakt: Julen Zulaika, programista full-stack w Krakowie. E-mail, LinkedIn, GitHub i CV.',
+          en: 'Contact Julen Zulaika, full-stack developer in Kraków. Email, LinkedIn, GitHub and CV.',
+          es: 'Contacta con Julen Zulaika, desarrollador full-stack en Cracovia. Correo, LinkedIn, GitHub y CV.',
+        }[lang],
       canonical,
       ogImage: `${siteUrl}/og-default.png`,
       ogImageAlt: 'Julen Zulaika — contact',
@@ -232,6 +234,7 @@ export class ContactPage implements OnInit {
     this.seo.setAlternates([
       { lang: 'pl', href: `${siteUrl}${pageUrl('pl', 'contact')}` },
       { lang: 'en', href: `${siteUrl}${pageUrl('en', 'contact')}` },
+      { lang: 'es', href: `${siteUrl}${pageUrl('es', 'contact')}` },
       { lang: 'x-default', href: `${siteUrl}${pageUrl('pl', 'contact')}` },
     ]);
   }

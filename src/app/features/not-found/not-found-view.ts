@@ -97,8 +97,8 @@ export class NotFoundView implements OnInit {
   ngOnInit(): void {
     const lang = this.effLang();
     this.seo.build({
-      title: lang === 'pl' ? 'Nie znaleziono · Julen Zulaika' : 'Not found · Julen Zulaika',
-      description: lang === 'pl' ? 'Nie znaleziono strony.' : 'Page not found.',
+      title: { pl: 'Nie znaleziono', en: 'Not found', es: 'No encontrado' }[lang] + ' · Julen Zulaika',
+      description: { pl: 'Nie znaleziono strony.', en: 'Page not found.', es: 'Página no encontrada.' }[lang],
       canonical: `${siteUrl}${pageUrl(lang, 'home')}`,
       ogImage: `${siteUrl}/og-default.png`,
       ogImageAlt: 'Julen Zulaika',

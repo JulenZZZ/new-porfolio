@@ -25,7 +25,7 @@ import { LanguageService } from '../core/language.service';
             class="lang-switcher__link"
             [href]="hrefFor(lang)"
             [hreflang]="lang"
-            [attr.aria-label]="'language.switchTo' | translate"
+            [lang]="lang"
             (click)="switch($event, lang)"
           >
             {{ labelFor(lang) }}
@@ -81,7 +81,7 @@ export class LanguageSwitcher {
   readonly langs = computed(() => SUPPORTED_LANGS);
 
   labelFor(lang: Lang): string {
-    return lang === 'pl' ? 'Polski' : 'English';
+    return { pl: 'Polski', en: 'English', es: 'Español' }[lang];
   }
 
   /** Same-page target URL in the other language (href works without JS). */

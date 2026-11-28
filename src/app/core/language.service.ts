@@ -1,5 +1,5 @@
 import { Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
-import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
 import { DEFAULT_LANG, SUPPORTED_LANGS, isLang, type Lang } from '../i18n/routes.i18n';
 
@@ -11,6 +11,7 @@ const COOKIE_KEY = 'jz-lang';
 export class LanguageService {
   private readonly platformId = inject(PLATFORM_ID);
   private readonly translate = inject(TranslateService);
+  private readonly doc = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(this.platformId);
 
   private readonly langSignal = signal<Lang>(DEFAULT_LANG);
@@ -44,8 +45,10 @@ export class LanguageService {
   use(lang: Lang): void {
     this.langSignal.set(lang);
     this.translate.use(lang);
+    /* Runs during prerender too, so each static page declares its language.
+       `setAttribute`: IDL sets on the server DOM may not be serialized. */
+    this.doc.documentElement.setAttribute('lang', lang);
     if (this.isBrowser) {
-      document.documentElement.lang = lang;
       try {
         window.localStorage.setItem(STORAGE_KEY, lang);
       } catch {

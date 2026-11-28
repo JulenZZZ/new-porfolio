@@ -11,20 +11,18 @@
   },
   "language": {
     "label": "Język",
-    "polski": "Polski",
-    "english": "English",
-    "current": "Aktualny język",
-    "switchTo": "Przełącz na English"
+    "current": "Aktualny język"
   },
   "footer": {
     "navLabel": "Nawigacja w stopce",
     "socialLabel": "Profile społecznościowe",
-    "languageNote": "Dostępne również w English.",
+    "languageNote": "Dostępne również po angielsku i hiszpańsku.",
     "privacyNote": "Bez trackerów i ciasteczek — Twoja wizyta zostaje Twoja.",
     "rights": "Wszelkie prawa zastrzeżone.",
     "backToTop": "Wróć na górę"
   },
   "home": {
+    "greeting": "Cześć, jestem",
     "eyebrow": "Programista Full-Stack · Kraków",
     "heroLead": "Buduję nowoczesne aplikacje internetowe w Angularze — od dopracowanych interfejsów po solidny backend.",
     "viewWork": "Zobacz moje prace",

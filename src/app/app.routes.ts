@@ -4,7 +4,7 @@ import { langGuard } from './core/lang.guard';
 /**
  * Language-prefixed routing (plan §5, §11). `:lang` parent validated by
  * langGuard; every page lazy-loads its standalone component. Localized slugs
- * (o-mnie/about, kontakt/contact) map to the same page; project slugs stay
+ * (o-mnie/about/sobre-mi, kontakt/contact/contacto) map to the same page; project slugs stay
  * language-neutral. Bare / falls back to /pl (static fallback; edge
  * detection rewrites to the preferred language per §14).
  *
@@ -35,6 +35,11 @@ export const routes: Routes = [
         data: { page: 'about' },
       },
       {
+        path: 'sobre-mi',
+        loadComponent: () => import('./features/about/about-page').then((m) => m.AboutPage),
+        data: { page: 'about' },
+      },
+      {
         path: 'portfolio',
         loadComponent: () =>
           import('./features/portfolio/portfolio-page').then((m) => m.PortfolioPage),
@@ -53,6 +58,11 @@ export const routes: Routes = [
       },
       {
         path: 'contact',
+        loadComponent: () => import('./features/contact/contact-page').then((m) => m.ContactPage),
+        data: { page: 'contact' },
+      },
+      {
+        path: 'contacto',
         loadComponent: () => import('./features/contact/contact-page').then((m) => m.ContactPage),
         data: { page: 'contact' },
       },

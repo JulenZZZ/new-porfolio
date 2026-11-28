@@ -19,6 +19,7 @@ export const contactEn: Contact = {
   availability: {
     pl: 'Mieszkam w Krakowie i jestem otwarty na nowe możliwości. Najszybciej skontaktujesz się ze mną mailowo.',
     en: 'Currently based in Kraków and open to new opportunities. The fastest way to reach me is by email.',
+    es: 'Vivo en Cracovia y estoy abierto a nuevas oportunidades. La forma más rápida de contactarme es por correo electrónico.',
   },
   cvUrl: 'https://drive.google.com/file/d/1TCCniR-EGrRpDTR-tABxyORw6mipbi5f/view?usp=sharing',
 };

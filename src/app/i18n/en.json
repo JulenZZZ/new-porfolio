@@ -11,20 +11,18 @@
   },
   "language": {
     "label": "Language",
-    "polski": "Polski",
-    "english": "English",
-    "current": "Current language",
-    "switchTo": "Switch to Polski"
+    "current": "Current language"
   },
   "footer": {
     "navLabel": "Footer navigation",
     "socialLabel": "Social profiles",
-    "languageNote": "Also available in Polski.",
+    "languageNote": "Also available in Polish and Spanish.",
     "privacyNote": "No trackers, no cookies — your visit stays yours.",
     "rights": "All rights reserved.",
     "backToTop": "Back to top"
   },
   "home": {
+    "greeting": "Hi, I'm",
     "eyebrow": "Full Stack Developer · Kraków",
     "heroLead": "I build modern web applications with Angular, from polished interfaces to solid backends.",
     "viewWork": "View my work",
