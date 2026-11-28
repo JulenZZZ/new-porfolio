@@ -48,7 +48,7 @@ const siteUrl = environment.siteUrl;
        <div class="hero-portrait">
           <!-- Mientras no haya foto de perfil, renderiza una tarjeta de arte técnico -->
           @if (profile().portrait) {
-            <app-placeholder-art [src]="profile().portrait" [alt]="portraitAlt()" [priority]="true" ratio="4 / 5" />
+            <app-placeholder-art [src]="profile().portrait" [alt]="portraitAlt()" [priority]="true" ratio="10 / 9" />
           } @else {
             <div class="hero-tech-card">
               <div class="code-badge">&lt;JZ/&gt;</div>
@@ -173,7 +173,7 @@ const siteUrl = environment.siteUrl;
       .hero-portrait {
         width: 100%;
         max-width: 26rem;
-        aspect-ratio: 4 / 5; /* Asegura la caja en el SSR */
+        aspect-ratio: 10 / 9; /* Asegura la caja en el SSR */
         contain: layout intrinsic-size;
       }
       .hero-portrait.parallax {
@@ -203,7 +203,7 @@ const siteUrl = environment.siteUrl;
       }
       .hero-tech-card {
         width: 100%;
-        aspect-ratio: 4 / 5; /* Proporción limpia idéntica al contenedor */
+        aspect-ratio: 10 / 9; /* Proporción limpia idéntica al contenedor */
         border-radius: var(--radius-card, 12px);
         background: radial-gradient(circle at 50% 30%, #1d809f 0%, #0d1117 70%);
         border: 1px solid var(--line, rgba(255, 255, 255, 0.15));

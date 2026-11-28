@@ -36,7 +36,7 @@ const siteUrl = environment.siteUrl;
         </div>
         <div class="bio-portrait" appReveal>
           @if (profile().portrait) {
-            <app-placeholder-art [src]="profile().portrait" [alt]="portraitAlt()" [priority]="true" ratio="4 / 5" />
+            <app-placeholder-art [src]="profile().portrait" [alt]="portraitAlt()" [priority]="true" ratio="10 / 9" />
           } @else {
             <div class="hero-tech-card">
               <div class="code-badge">&lt;JZ/&gt;</div>
@@ -156,7 +156,7 @@ const siteUrl = environment.siteUrl;
       .hero-tech-card {
         width: 100%;
         height: 100%;
-        aspect-ratio: 4 / 5;
+        aspect-ratio: 10 / 9;
         border-radius: var(--radius-card, 12px);
         background: radial-gradient(circle at 50% 30%, #1d809f 0%, #0d1117 70%);
         border: 1px solid var(--line, rgba(255, 255, 255, 0.15));
