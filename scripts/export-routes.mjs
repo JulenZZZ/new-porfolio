@@ -3,8 +3,9 @@
 // (src/environments/environment.ts). Run: `node scripts/export-routes.mjs`.
 // Outputs: prerender-routes.txt (build input) + public/sitemap.xml (deployed).
 import { readFileSync, writeFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('..', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('..', import.meta.url));
 
 const projectsSrc = readFileSync(`${ROOT}src/app/data/projects.en.ts`, 'utf8');
 const slugs = [...new Set([...projectsSrc.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1]))];

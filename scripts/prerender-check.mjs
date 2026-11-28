@@ -4,8 +4,9 @@
 // Contact + portfolio index pages intentionally carry no JSON-LD (plan §16).
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const ROOT = new URL('../dist/julen-website/browser', import.meta.url).pathname;
+const ROOT = fileURLToPath(new URL('../dist/julen-website/browser', import.meta.url));
 const JSON_LD_REQUIRED = [/^\/(pl|en)$/, /\/(o-mnie|about)$/, /\/portfolio\/[^/]+$/];
 
 function pages(dir) {
