@@ -1,22 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActivatedRoute, convertToParamMap } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
+import { ActivatedRoute, ParamMap, convertToParamMap } from '@angular/router';
+import { BehaviorSubject } from 'rxjs';
 import { ProjectDetailPage } from './project-detail-page';
 import { LanguageService } from '../../core/language.service';
 import { SeoService } from '../../core/seo.service';
-
-const translateStub = {
-  addLangs: () => undefined,
-  use: () => undefined,
-  getBrowserLang: () => 'en',
-};
+import { provideTestTranslations } from '../../../testing/translations';
 
 describe('ProjectDetailPage', () => {
   let seoSpy: jasmine.SpyObj<SeoService>;
   let languages: LanguageService;
+  let params: BehaviorSubject<ParamMap>;
 
   beforeEach(async () => {
+    params = new BehaviorSubject(convertToParamMap({}));
     seoSpy = jasmine.createSpyObj<SeoService>('SeoService', [
       'build',
       'setAlternates',
@@ -26,7 +22,8 @@ describe('ProjectDetailPage', () => {
       imports: [ProjectDetailPage],
       providers: [
         { provide: SeoService, useValue: seoSpy },
-        { provide: TranslateService, useValue: translateStub },
+        provideTestTranslations(),
+        { provide: ActivatedRoute, useFactory: () => ({ paramMap: params }) },
       ],
     }).compileComponents();
     languages = TestBed.inject(LanguageService);
@@ -34,9 +31,7 @@ describe('ProjectDetailPage', () => {
 
   function setup(slug: string, lang: 'pl' | 'en' = 'en'): ComponentFixture<ProjectDetailPage> {
     languages.use(lang);
-    TestBed.overrideProvider(ActivatedRoute, {
-      useValue: { paramMap: of(convertToParamMap({ slug })) },
-    });
+    params.next(convertToParamMap({ slug }));
     const fixture = TestBed.createComponent(ProjectDetailPage);
     fixture.detectChanges();
     return fixture;
@@ -51,25 +46,77 @@ describe('ProjectDetailPage', () => {
     ).toBeGreaterThan(50);
   });
 
-  it('has a keyboard-operable scroll-snap gallery with arrows', () => {
+  it('renders a single-image gallery without arrow buttons', () => {
     const fixture = setup('todo-list-app');
     const region = fixture.nativeElement.querySelector('[aria-roledescription="carousel"]');
     expect(region).withContext('carousel region').toBeTruthy();
     expect(region.getAttribute('tabindex')).toBe('0');
-    const counter = fixture.nativeElement.querySelector('.gallery-nav span').textContent;
-    expect(counter).toContain('1 / 2');
-    region.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
-    fixture.detectChanges();
-    expect(fixture.nativeElement.querySelector('.gallery-nav span').textContent).toContain('2 / 2');
+    expect(fixture.nativeElement.querySelectorAll('.gallery .slide').length).toBe(1);
+    expect(fixture.nativeElement.querySelector('.gallery-nav')).toBeNull();
   });
 
+  /* TODO(galería): descomentar cuando To-Do List tenga una segunda imagen en
+     `images`, y borrar el test anterior de imagen única. */
+  // it('has a keyboard-operable scroll-snap gallery with arrows', () => {
+  //   const fixture = setup('todo-list-app');
+  //   const region = fixture.nativeElement.querySelector('[aria-roledescription="carousel"]');
+  //   const counter = () => fixture.nativeElement.querySelector('.gallery-nav span').textContent;
+  //   expect(counter()).toContain('1 / 2');
+  //   region.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+  //   fixture.detectChanges();
+  //   expect(counter()).toContain('2 / 2');
+  // });
+
+  const liveSites = [
+    ['yourmed', 'https://yourmed-phi.vercel.app/'],
+    ['todo-list-app', 'https://to-do-list-app-angular-frontend.vercel.app/'],
+    ['choreographer-website', 'https://www.choreografkrakow.pl/'],
+  ];
+
+  for (const [slug, url] of liveSites) {
+    it(`links to the live website below the title of ${slug}`, () => {
+      const fixture = setup(slug);
+      const link = fixture.nativeElement.querySelector('.masthead h1 + .live-link a');
+      expect(link.getAttribute('href')).toBe(url);
+      expect(link.getAttribute('target')).toBe('_blank');
+      expect(link.getAttribute('rel')).toBe('noopener noreferrer');
+      expect(link.textContent).toContain('Visit website');
+    });
+  }
+
+  it('translates the live website link into Polish', () => {
+    const fixture = setup('yourmed', 'pl');
+    const link = fixture.nativeElement.querySelector('.live-link a');
+    expect(link.textContent).toContain('Odwiedź stronę');
+  });
+
+  it('shows no live link for a project without a website', () => {
+    const fixture = setup('job-portal');
+    expect(fixture.nativeElement.querySelector('.live-link')).toBeNull();
+  });
+
+  /* TODO(web de Job Portal): descomentar al añadir `links.live` a job-portal
+     (poner la URL real) y borrar el test anterior. */
+  // it('links to the Job Portal live website', () => {
+  //   const fixture = setup('job-portal');
+  //   const link = fixture.nativeElement.querySelector('.live-link a');
+  //   expect(link.getAttribute('href')).toBe('https://URL-DE-JOB-PORTAL/');
+  // });
+
   it('renders prev/next project navigation and a contact CTA', () => {
-    const fixture = setup('car-store');
+    const fixture = setup('todo-list-app');
     const neighbors = fixture.nativeElement.querySelectorAll('.neighbor');
     expect(neighbors.length).toBe(2);
-    expect(neighbors[0].getAttribute('href')).toContain('choreographer-website');
-    expect(neighbors[1].getAttribute('href')).toContain('job-portal');
+    expect(neighbors[0].getAttribute('href')).toContain('yourmed');
+    expect(neighbors[1].getAttribute('href')).toContain('choreographer-website');
     expect(fixture.nativeElement.querySelector('app-cta-block')).toBeTruthy();
+  });
+
+  it('has no previous project on the first one (YourMed)', () => {
+    const fixture = setup('yourmed');
+    const neighbors = fixture.nativeElement.querySelectorAll('.neighbor');
+    expect(neighbors.length).toBe(1);
+    expect(neighbors[0].getAttribute('href')).toContain('todo-list-app');
   });
 
   it('renders a localized 404 with noindex for an unknown slug', () => {

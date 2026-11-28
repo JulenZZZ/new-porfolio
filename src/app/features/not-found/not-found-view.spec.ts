@@ -1,14 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateService } from '@ngx-translate/core';
 import { NotFoundView } from './not-found-view';
 import { LanguageService } from '../../core/language.service';
 import { SeoService } from '../../core/seo.service';
-
-const translateStub = {
-  addLangs: () => undefined,
-  use: () => undefined,
-  getBrowserLang: () => 'en',
-};
+import { provideTestTranslations } from '../../../testing/translations';
 
 describe('NotFoundView', () => {
   let seoSpy: jasmine.SpyObj<SeoService>;
@@ -24,7 +18,7 @@ describe('NotFoundView', () => {
       imports: [NotFoundView],
       providers: [
         { provide: SeoService, useValue: seoSpy },
-        { provide: TranslateService, useValue: translateStub },
+        provideTestTranslations(),
       ],
     }).compileComponents();
     languages = TestBed.inject(LanguageService);

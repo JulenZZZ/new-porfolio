@@ -1,23 +1,8 @@
 import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
-import { signal } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
 import { LanguageSwitcher } from './language-switcher';
-
-class TranslateStub {
-  translate(key: string | string[]) {
-    return signal(Array.isArray(key) ? key.join(',') : key);
-  }
-  addLangs(): void {}
-  use(): unknown {
-    return of({});
-  }
-  getBrowserLang(): string {
-    return 'en';
-  }
-}
+import { provideTestTranslations } from '../../testing/translations';
 
 @Component({ template: '' })
 class DummyComponent {}
@@ -31,7 +16,7 @@ describe('LanguageSwitcher', () => {
       imports: [LanguageSwitcher],
       providers: [
         provideRouter([{ path: '**', component: DummyComponent }]),
-        { provide: TranslateService, useClass: TranslateStub },
+        provideTestTranslations(),
       ],
     }).compileComponents();
     router = TestBed.inject(Router);

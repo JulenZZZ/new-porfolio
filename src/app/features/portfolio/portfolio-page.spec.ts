@@ -1,14 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateService } from '@ngx-translate/core';
+import { provideRouter } from '@angular/router';
 import { PortfolioPage } from './portfolio-page';
 import { LanguageService } from '../../core/language.service';
 import { SeoService } from '../../core/seo.service';
-
-const translateStub = {
-  addLangs: () => undefined,
-  use: () => undefined,
-  getBrowserLang: () => 'en',
-};
+import { provideTestTranslations } from '../../../testing/translations';
 
 describe('PortfolioPage', () => {
   let fixture: ComponentFixture<PortfolioPage>;
@@ -24,8 +19,9 @@ describe('PortfolioPage', () => {
     await TestBed.configureTestingModule({
       imports: [PortfolioPage],
       providers: [
+        provideRouter([]),
         { provide: SeoService, useValue: seoSpy },
-        { provide: TranslateService, useValue: translateStub },
+        provideTestTranslations(),
       ],
     }).compileComponents();
     languages = TestBed.inject(LanguageService);
@@ -50,23 +46,28 @@ describe('PortfolioPage', () => {
     expect(labels).toContain('Vue');
   });
 
+  it('lists YourMed first', () => {
+    const first = fixture.nativeElement.querySelector('.project-card h3');
+    expect(first.textContent.trim()).toBe('YourMed');
+  });
+
   it('filters the grid when a chip is selected', () => {
     const vue = chips().find((c) => c.textContent.trim() === 'Vue')!;
     vue.click();
     fixture.detectChanges();
     expect(vue.getAttribute('aria-pressed')).toBe('true');
-    expect(fixture.nativeElement.querySelectorAll('app-project-card').length).toBe(1);
+    expect(fixture.nativeElement.querySelectorAll('.project-card').length).toBe(1);
   });
 
   it('restores the full grid when the All chip is reselected', () => {
     const vue = chips().find((c) => c.textContent.trim() === 'Vue')!;
     vue.click();
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelectorAll('app-project-card').length).toBe(1);
+    expect(fixture.nativeElement.querySelectorAll('.project-card').length).toBe(1);
     const all = chips().find((c) => c.textContent.trim() === 'All')!;
     all.click();
     fixture.detectChanges();
-    expect(fixture.nativeElement.querySelectorAll('app-project-card').length).toBe(4);
+    expect(fixture.nativeElement.querySelectorAll('.project-card').length).toBe(4);
   });
 
   it('builds SEO meta and alternates on init', () => {

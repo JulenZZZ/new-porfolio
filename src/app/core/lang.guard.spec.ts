@@ -8,6 +8,7 @@ import {
 import { provideRouter } from '@angular/router';
 import { langGuard } from './lang.guard';
 import { LanguageService } from './language.service';
+import { provideTestTranslations } from '../../testing/translations';
 
 function snapshot(lang: string | null): ActivatedRouteSnapshot {
   return {
@@ -17,7 +18,7 @@ function snapshot(lang: string | null): ActivatedRouteSnapshot {
 
 describe('langGuard', () => {
   beforeEach(() => {
-    TestBed.configureTestingModule({ providers: [provideRouter([])] });
+    TestBed.configureTestingModule({ providers: [provideRouter([]), provideTestTranslations()] });
   });
 
   it('activates supported languages and syncs the language service', () => {

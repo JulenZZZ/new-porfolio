@@ -1,22 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
 import { App } from './app';
-
-class TranslateStub {
-  translate(key: string | string[]) {
-    return signal(Array.isArray(key) ? key.join(',') : key);
-  }
-  addLangs(): void {}
-  use(): unknown {
-    return of({});
-  }
-  getBrowserLang(): string {
-    return 'en';
-  }
-}
+import { provideTestTranslations } from '../testing/translations';
 
 @Component({ template: '' })
 class DummyComponent {}
@@ -29,7 +15,7 @@ describe('App shell', () => {
       imports: [App],
       providers: [
         provideRouter([{ path: '**', component: DummyComponent }]),
-        { provide: TranslateService, useClass: TranslateStub },
+        provideTestTranslations(),
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(App);

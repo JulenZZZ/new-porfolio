@@ -33,7 +33,9 @@ export function describeDataProviderContract(name: string, create: () => DataPro
           expectNonEmpty(profile.role[lang], 'profile.role');
           expectNonEmpty(profile.bio[lang], 'profile.bio');
           expectNonEmpty(profile.location, 'profile.location');
-          expectNonEmpty(profile.portrait, 'profile.portrait');
+          /* TODO(foto de perfil): descomentar cuando `portrait` tenga la ruta de
+             la foto. Mientras esté vacío se muestra la tarjeta <JZ/>. */
+          // expectNonEmpty(profile.portrait, 'profile.portrait');
           expectNonEmpty(profile.portraitAlt[lang], 'profile.portraitAlt');
           expectNonEmpty(profile.cvUrl, 'profile.cvUrl');
           expectNonEmpty(profile.email, 'profile.email');
@@ -101,7 +103,12 @@ export function describeDataProviderContract(name: string, create: () => DataPro
 
         it('provides navigation with localised non-empty paths', () => {
           const navigation = provider.getNavigation(lang);
-          expect(navigation.items.length).toBeGreaterThanOrEqual(4);
+          expect(navigation.items.map((item) => item.key)).toEqual([
+            'home',
+            'about',
+            'portfolio',
+            'contact',
+          ]);
           for (const item of navigation.items) {
             expectNonEmpty(item.key, 'nav.key');
             expectNonEmpty(item.label[lang], `nav[${item.key}].label`);
@@ -112,8 +119,10 @@ export function describeDataProviderContract(name: string, create: () => DataPro
               expectNonEmpty(item.fragment, `nav[${item.key}].fragment`);
             }
           }
-          const skills = navigation.items.find((item) => item.key === 'skills');
-          expect(skills?.fragment).toBe('skills');
+          /* TODO(Skills en el menú): el enlace se quitó de la barra de
+             navegación. Descomentar si vuelve y añadir 'skills' a la lista. */
+          // const skills = navigation.items.find((item) => item.key === 'skills');
+          // expect(skills?.fragment).toBe('skills');
         });
 
         it('provides contact with email, socials, availability and CV link', () => {
@@ -165,6 +174,31 @@ export function describeDataProviderContract(name: string, create: () => DataPro
         .map((project) => project.slug)
         .sort();
       expect(plSlugs).toEqual(enSlugs);
+    });
+
+    it('lists YourMed first in both languages', () => {
+      for (const lang of LANGS) {
+        expect(provider.getProjects(lang).map((project) => project.slug)).toEqual([
+          'yourmed',
+          'todo-list-app',
+          'choreographer-website',
+          'job-portal',
+        ]);
+      }
+    });
+
+    it('links each published project to its live website', () => {
+      for (const lang of LANGS) {
+        const live = Object.fromEntries(
+          provider.getProjects(lang).map((project) => [project.slug, project.links.live]),
+        );
+        expect(live).toEqual({
+          yourmed: 'https://yourmed-phi.vercel.app/',
+          'todo-list-app': 'https://to-do-list-app-angular-frontend.vercel.app/',
+          'choreographer-website': 'https://www.choreografkrakow.pl/',
+          'job-portal': undefined,
+        });
+      }
     });
 
     it('marks exactly 3 projects as featured (Home selection)', () => {

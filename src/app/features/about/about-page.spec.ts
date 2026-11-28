@@ -1,14 +1,8 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateService } from '@ngx-translate/core';
 import { AboutPage } from './about-page';
 import { LanguageService } from '../../core/language.service';
 import { SeoService } from '../../core/seo.service';
-
-const translateStub = {
-  addLangs: () => undefined,
-  use: () => undefined,
-  getBrowserLang: () => 'en',
-};
+import { provideTestTranslations } from '../../../testing/translations';
 
 describe('AboutPage', () => {
   let fixture: ComponentFixture<AboutPage>;
@@ -24,7 +18,7 @@ describe('AboutPage', () => {
       imports: [AboutPage],
       providers: [
         { provide: SeoService, useValue: seoSpy },
-        { provide: TranslateService, useValue: translateStub },
+        provideTestTranslations(),
       ],
     }).compileComponents();
     TestBed.inject(LanguageService).use('pl');
@@ -43,6 +37,20 @@ describe('AboutPage', () => {
     const cv = fixture.nativeElement.querySelector('.bio-copy a[href*="drive.google.com"]');
     expect(cv).withContext('CV link').toBeTruthy();
   });
+
+  it('shows the <JZ/> tech card with a 10:9 ratio while there is no photo', () => {
+    const card = fixture.nativeElement.querySelector('.bio-portrait .hero-tech-card');
+    expect(card.textContent).toContain('<JZ/>');
+    expect(getComputedStyle(card).aspectRatio).toBe('10 / 9');
+  });
+
+  /* TODO(foto de perfil): descomentar cuando `portrait` tenga la ruta de la
+     foto, y borrar el test anterior de la tarjeta <JZ/>. */
+  // it('shows the profile photo instead of the tech card', () => {
+  //   const img = fixture.nativeElement.querySelector('.bio-portrait img');
+  //   expect(img.getAttribute('alt')).toBe('Portret Julena Zulaiki');
+  //   expect(fixture.nativeElement.querySelector('.hero-tech-card')).toBeNull();
+  // });
 
   it('builds localized SEO meta, alternates and Person JSON-LD on init', () => {
     expect(seoSpy.build).toHaveBeenCalledTimes(1);

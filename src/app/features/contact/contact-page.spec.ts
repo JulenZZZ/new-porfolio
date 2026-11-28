@@ -1,14 +1,8 @@
 import { ComponentFixture, TestBed, fakeAsync, tick } from '@angular/core/testing';
-import { TranslateService } from '@ngx-translate/core';
 import { ContactPage } from './contact-page';
 import { LanguageService } from '../../core/language.service';
 import { SeoService } from '../../core/seo.service';
-
-const translateStub = {
-  addLangs: () => undefined,
-  use: () => undefined,
-  getBrowserLang: () => 'en',
-};
+import { provideTestTranslations } from '../../../testing/translations';
 
 describe('ContactPage', () => {
   let fixture: ComponentFixture<ContactPage>;
@@ -25,7 +19,7 @@ describe('ContactPage', () => {
       imports: [ContactPage],
       providers: [
         { provide: SeoService, useValue: seoSpy },
-        { provide: TranslateService, useValue: translateStub },
+        provideTestTranslations(),
       ],
     }).compileComponents();
     languages = TestBed.inject(LanguageService);
@@ -51,14 +45,12 @@ describe('ContactPage', () => {
   });
 
   it('copies the email with aria-live confirmation', fakeAsync(() => {
-    (navigator as unknown as Record<string, unknown>)['clipboard'] = {
-      writeText: jasmine.createSpy('writeText').and.resolveTo(undefined),
-    };
+    const writeText = spyOn(navigator.clipboard, 'writeText').and.resolveTo(undefined);
     const btn = fixture.nativeElement.querySelector('.mail-actions .btn-ghost');
     btn.click();
     tick();
     fixture.detectChanges();
-    expect(navigator.clipboard.writeText).toHaveBeenCalledWith('julenz485@gmail.com');
+    expect(writeText).toHaveBeenCalledWith('julenz485@gmail.com');
     const live = fixture.nativeElement.querySelector('.copied[aria-live="polite"]');
     expect(live.textContent).toContain('copied to clipboard');
   }));

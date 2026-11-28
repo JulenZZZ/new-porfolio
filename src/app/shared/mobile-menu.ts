@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   ElementRef,
+  PLATFORM_ID,
   computed,
   effect,
   inject,
@@ -9,6 +10,7 @@ import {
   output,
   viewChild,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { textIn } from '../models/lang';
@@ -173,6 +175,7 @@ export class MobileMenu {
 
   private readonly languages = inject(LanguageService);
   private readonly store = inject(PortfolioService);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
   private readonly closeButton = viewChild<ElementRef<HTMLButtonElement>>('closeButton');
   private opener: HTMLElement | null = null;
 
@@ -187,6 +190,8 @@ export class MobileMenu {
 
   constructor() {
     effect(() => {
+      /* No DOM during SSG prerender. */
+      if (!this.isBrowser) return;
       if (this.open()) {
         this.opener = document.activeElement as HTMLElement | null;
         document.body.style.overflow = 'hidden';

@@ -1,22 +1,8 @@
-import { Component, signal } from '@angular/core';
+import { Component, PLATFORM_ID } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { TranslateService } from '@ngx-translate/core';
-import { of } from 'rxjs';
 import { MobileMenu } from './mobile-menu';
-
-class TranslateStub {
-  translate(key: string | string[]) {
-    return signal(Array.isArray(key) ? key.join(',') : key);
-  }
-  addLangs(): void {}
-  use(): unknown {
-    return of({});
-  }
-  getBrowserLang(): string {
-    return 'en';
-  }
-}
+import { provideTestTranslations } from '../../testing/translations';
 
 @Component({ template: '' })
 class DummyComponent {}
@@ -29,7 +15,7 @@ describe('MobileMenu', () => {
       imports: [MobileMenu],
       providers: [
         provideRouter([{ path: '**', component: DummyComponent }]),
-        { provide: TranslateService, useClass: TranslateStub },
+        provideTestTranslations(),
       ],
     }).compileComponents();
     fixture = TestBed.createComponent(MobileMenu);
@@ -37,6 +23,16 @@ describe('MobileMenu', () => {
     fixture.detectChanges();
     await fixture.whenStable();
   }
+
+  it('leaves the DOM untouched during prerender', async () => {
+    TestBed.overrideProvider(PLATFORM_ID, { useValue: 'server' });
+    document.body.style.overflow = 'scroll';
+
+    await setup(false);
+
+    expect(document.body.style.overflow).toBe('scroll');
+    document.body.style.overflow = '';
+  });
 
   it('renders nothing when closed', async () => {
     await setup(false);
@@ -49,12 +45,13 @@ describe('MobileMenu', () => {
     expect(links.map((a) => a.getAttribute('href'))).toEqual([
       '/pl',
       '/pl/o-mnie',
-      '/pl',
+      // '/pl', // TODO(Skills en el menú): descomentar si vuelve el enlace.
       '/pl/portfolio',
       '/pl/kontakt',
     ]);
     const texts = links.map((a) => a.textContent.trim());
-    expect(texts).toEqual(['Strona główna', 'O mnie', 'Umiejętności', 'Portfolio', 'Kontakt']);
+    // TODO(Skills en el menú): añadir 'Umiejętności' tras 'O mnie' si vuelve.
+    expect(texts).toEqual(['Strona główna', 'O mnie', 'Portfolio', 'Kontakt']);
   });
 
   it('focuses the close button on open (focus trap entry)', async () => {

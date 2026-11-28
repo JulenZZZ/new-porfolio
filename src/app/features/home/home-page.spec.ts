@@ -1,14 +1,9 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { TranslateService } from '@ngx-translate/core';
+import { provideRouter } from '@angular/router';
 import { HomePage } from './home-page';
 import { LanguageService } from '../../core/language.service';
 import { SeoService } from '../../core/seo.service';
-
-const translateStub = {
-  addLangs: () => undefined,
-  use: () => undefined,
-  getBrowserLang: () => 'en',
-};
+import { provideTestTranslations } from '../../../testing/translations';
 
 describe('HomePage', () => {
   let fixture: ComponentFixture<HomePage>;
@@ -24,8 +19,9 @@ describe('HomePage', () => {
     await TestBed.configureTestingModule({
       imports: [HomePage],
       providers: [
+        provideRouter([]),
         { provide: SeoService, useValue: seoSpy },
-        { provide: TranslateService, useValue: translateStub },
+        provideTestTranslations(),
       ],
     }).compileComponents();
     languages = TestBed.inject(LanguageService);
@@ -47,11 +43,33 @@ describe('HomePage', () => {
   });
 
   it('shows 3 featured projects plus a view-all link', () => {
-    expect(fixture.nativeElement.querySelectorAll('app-project-card').length).toBe(3);
+    expect(fixture.nativeElement.querySelectorAll('.project-card').length).toBe(3);
     expect(fixture.nativeElement.querySelector('.view-all a').getAttribute('href')).toContain(
       '/portfolio',
     );
   });
+
+  it('shows YourMed as the first featured project', () => {
+    const titles = [...fixture.nativeElement.querySelectorAll('.project-card h3')].map((h) =>
+      (h as HTMLElement).textContent!.trim(),
+    );
+    expect(titles).toEqual(['YourMed', 'To-Do List App', 'Choreographer Personal Website']);
+  });
+
+  it('shows the <JZ/> tech card with a 10:9 ratio while there is no photo', () => {
+    const card = fixture.nativeElement.querySelector('.hero-portrait .hero-tech-card');
+    expect(card.textContent).toContain('<JZ/>');
+    expect(getComputedStyle(card).aspectRatio).toBe('10 / 9');
+  });
+
+  /* TODO(foto de perfil): descomentar cuando `portrait` tenga la ruta de la
+     foto, y borrar el test anterior de la tarjeta <JZ/>. */
+  // it('shows the profile photo instead of the tech card', () => {
+  //   const img = fixture.nativeElement.querySelector('.hero-portrait img');
+  //   expect(img.getAttribute('alt')).toBe('Portrait of Julen Zulaika');
+  //   expect(img.getAttribute('fetchpriority')).toBe('high');
+  //   expect(fixture.nativeElement.querySelector('.hero-tech-card')).toBeNull();
+  // });
 
   it('renders the sticky mobile CTA bar with mail + portfolio links', () => {
     const bar = fixture.nativeElement.querySelector('.sticky-cta');
