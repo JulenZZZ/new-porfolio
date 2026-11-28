@@ -3,7 +3,8 @@ import { isPlatformBrowser } from '@angular/common';
 
 /**
  * The only animation primitive (plan §10, §15): IntersectionObserver reveal,
- * once, 12% visible, fade + 16px rise over --dur-slow. Stagger via
+ * once, 12% visible, fade + 16px rise over --dur-slow. Elements already
+ * on screen are left untouched. Stagger via
  * --reveal-delay (input milliseconds, ≤6 items desktop / ≤3 mobile).
  * prefers-reduced-motion → visible instantly (no observer).
  */
@@ -32,23 +33,20 @@ export class RevealDirective {
       return;
     }
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    el.classList.add('reveal');
-    if (reduced || typeof IntersectionObserver === 'undefined') {
-      el.classList.add('is-revealed');
-      return;
-    }
-
-    el.classList.add('reveal');
+    if (reduced || typeof IntersectionObserver === 'undefined') return;
 
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
+          const hidden = el.classList.contains('reveal');
           if (entry.isIntersecting) {
-            // Usa requestAnimationFrame para evitar mutar clases en el mismo frame de lectura geométrica
-            requestAnimationFrame(() => {
-              entry.target.classList.add('is-revealed');
-            });
             observer.disconnect();
+            /* rAF avoids mutating classes in the geometry-read frame. */
+            if (hidden) requestAnimationFrame(() => el.classList.add('is-revealed'));
+          } else if (!hidden) {
+            /* Only off-screen elements are hidden. Hiding visible
+               prerendered content would make it flash and repaint. */
+            el.classList.add('reveal');
           }
         }
       },

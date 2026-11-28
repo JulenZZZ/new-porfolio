@@ -24,7 +24,7 @@ export const projectsEn: Project[] = [
     tech: ['Angular', '.NET', 'Vercel', 'Azure'],
     year: 2024,
     role: { pl: 'Programista full-stack', en: 'Full-stack developer', es: 'Desarrollador full-stack' },
-    thumbnail: '/projects/yourmed.webp',
+    thumbnail: '/projects/yourmed-thumb.webp',
     thumbnailAlt: {
       pl: 'Zrzut ekranu strony głównej YourMed',
       en: 'Screenshot of the YourMed home page',

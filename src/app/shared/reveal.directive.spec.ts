@@ -25,9 +25,32 @@ describe('RevealDirective', () => {
     expect(el.style.getPropertyValue('--reveal-delay')).toBe('80ms');
   });
 
-  it('adds the reveal base class', () => {
-    const el = fixture.debugElement.query(By.directive(RevealDirective))
-      .nativeElement as HTMLElement;
+  /** IntersectionObserver reports asynchronously, after a rendered frame. */
+  const observed = () => new Promise((resolve) => setTimeout(resolve, 200));
+
+  function render(style: string): HTMLElement {
+    const other = TestBed.createComponent(HostComponent);
+    const root = other.nativeElement as HTMLElement;
+    root.setAttribute('style', style);
+    other.detectChanges();
+    return root.querySelector('p')!;
+  }
+
+  it('never hides content that is already on screen', async () => {
+    const el = render('position: fixed; top: 0; left: 0');
+    await observed();
+    expect(el.classList.contains('reveal')).toBeFalse();
+    expect(getComputedStyle(el).opacity).toBe('1');
+  });
+
+  it('hides off-screen content until it scrolls into view', async () => {
+    const el = render('position: fixed; top: 200vh; left: 0');
+    await observed();
     expect(el.classList.contains('reveal')).toBeTrue();
+    expect(el.classList.contains('is-revealed')).toBeFalse();
+
+    el.parentElement!.style.top = '0';
+    await observed();
+    expect(el.classList.contains('is-revealed')).toBeTrue();
   });
 });

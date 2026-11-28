@@ -5,6 +5,7 @@ import {
   provideZoneChangeDetection,
 } from '@angular/core';
 import { provideRouter } from '@angular/router';
+import { provideClientHydration } from '@angular/platform-browser';
 import {
   MissingTranslationHandler,
   MissingTranslationHandlerParams,
@@ -36,6 +37,9 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideZoneChangeDetection({ eventCoalescing: true }),
     provideRouter(routes),
+    /* Reuse the prerendered DOM: without this the page is destroyed and
+       repainted when JS boots, which delays LCP. */
+    provideClientHydration(),
     provideTranslateService({
       fallbackLang: DEFAULT_LANG,
       /* Bundled dictionaries (see static-loader.ts): translations resolve
