@@ -9,6 +9,37 @@ import { Project } from '../models/project';
  */
 export const projectsEn: Project[] = [
   {
+    slug: 'yourmed',
+    title: 'YourMed',
+    tagline: {
+      pl: 'Platforma full-stack do rezerwacji wizyt medycznych i zarządzania terminarzem.',
+      en: 'Full-stack medical appointment and scheduling platform.',
+    },
+    description: {
+      pl: 'YourMed to kompletna platforma full-stack do rezerwacji wizyt medycznych i zarządzania terminarzem. Pacjenci umawiają wizyty stacjonarne i online u zweryfikowanych specjalistów.\n\nZbudowana w Angularze i .NET, wdrożona na Vercel i Microsoft Azure.',
+      en: 'YourMed is a full-stack medical appointment and scheduling platform. Patients book in-person and online consultations with verified specialists.\n\nBuilt with Angular and .NET, deployed on Vercel and Microsoft Azure.',
+    },
+    tech: ['Angular', '.NET', 'Vercel', 'Azure'],
+    year: 2024,
+    role: { pl: 'Programista full-stack', en: 'Full-stack developer' },
+    thumbnail: '/projects/yourmed.webp',
+    thumbnailAlt: {
+      pl: 'Zrzut ekranu strony głównej YourMed',
+      en: 'Screenshot of the YourMed home page',
+    },
+    images: [
+      {
+        src: '/projects/yourmed.webp',
+        alt: {
+          pl: 'Zrzut ekranu strony głównej YourMed',
+          en: 'Screenshot of the YourMed home page',
+        },
+      },
+    ],
+    links: { live: 'https://yourmed-phi.vercel.app/' },
+    featured: true,
+  },
+  {
     slug: 'todo-list-app',
     title: 'To-Do List App',
     tagline: {
@@ -36,7 +67,7 @@ export const projectsEn: Project[] = [
         },
       },
     ],
-    links: {},
+    links: { live: 'https://to-do-list-app-angular-frontend.vercel.app/' },
     featured: true,
   },
   {
@@ -67,38 +98,7 @@ export const projectsEn: Project[] = [
         },
       },
     ],
-    links: {},
-    featured: true,
-  },
-  {
-    slug: 'yourmed',
-    title: 'YourMed',
-    tagline: {
-      pl: 'Platforma full-stack do rezerwacji wizyt medycznych i zarządzania terminarzem.',
-      en: 'Full-stack medical appointment and scheduling platform.',
-    },
-    description: {
-      pl: 'YourMed to kompletna platforma full-stack do rezerwacji wizyt medycznych i zarządzania terminarzem. Pacjenci umawiają wizyty stacjonarne i online u zweryfikowanych specjalistów.\n\nZbudowana w Angularze i .NET, wdrożona na Vercel i Microsoft Azure.',
-      en: 'YourMed is a full-stack medical appointment and scheduling platform. Patients book in-person and online consultations with verified specialists.\n\nBuilt with Angular and .NET, deployed on Vercel and Microsoft Azure.',
-    },
-    tech: ['Angular', '.NET', 'Vercel', 'Azure'],
-    year: 2024,
-    role: { pl: 'Programista full-stack', en: 'Full-stack developer' },
-    thumbnail: '/projects/yourmed.webp',
-    thumbnailAlt: {
-      pl: 'Zrzut ekranu strony głównej YourMed',
-      en: 'Screenshot of the YourMed home page',
-    },
-    images: [
-      {
-        src: '/projects/yourmed.webp',
-        alt: {
-          pl: 'Zrzut ekranu strony głównej YourMed',
-          en: 'Screenshot of the YourMed home page',
-        },
-      },
-    ],
-    links: { live: 'https://yourmed-phi.vercel.app/' },
+    links: { live: 'https://www.choreografkrakow.pl/' },
     featured: true,
   },
   {

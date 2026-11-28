@@ -37,6 +37,13 @@ const siteUrl = environment.siteUrl;
         <header class="masthead" appReveal>
           <p class="eyebrow">{{ yearRole(p.year, roleText()) }}</p>
           <h1>{{ p.title }}</h1>
+          @if (p.links.live; as live) {
+            <p class="live-link">
+              <a class="text-link" [href]="live" target="_blank" rel="noopener noreferrer">{{
+                t('project.visitSite')
+              }}</a>
+            </p>
+          }
           <p class="lead">{{ tagline() }}</p>
         </header>
 
@@ -147,6 +154,14 @@ const siteUrl = environment.siteUrl;
       h1 {
         font-size: clamp(2rem, 4.5vw, 3.25rem);
         margin: 0.5rem 0;
+      }
+      .live-link {
+        margin: 0 0 0.75rem;
+      }
+      .live-link a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
       }
       .lead {
         font-size: 1.125rem;

@@ -82,6 +82,7 @@
   },
   "project": {
     "back": "← Back to portfolio",
+    "visitSite": "Visit website ↗",
     "techTitle": "Tech stack",
     "galleryTitle": "Gallery",
     "galleryHint": "Use left and right arrows to browse.",
