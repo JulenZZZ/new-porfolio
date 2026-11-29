@@ -8,10 +8,16 @@ export interface ProjectImage {
   height?: number;
 }
 
-/** Optional outbound links of a project. Both absent when unknown. */
+/** A public source repository. `kind` picks the button label. */
+export interface CodeLink {
+  kind: 'app' | 'api' | 'source';
+  url: string;
+}
+
+/** Optional outbound links of a project. Absent when unknown or private. */
 export interface ProjectLinks {
   live?: string;
-  repo?: string;
+  code?: CodeLink[];
 }
 
 /**
@@ -27,6 +33,10 @@ export interface Project {
   tagline: LocalText;
   /** Detail-page body (2-4 paragraphs, `\n\n`-separated). */
   description: LocalText;
+  /** What the user can do with it. */
+  features: LocalText[];
+  /** How it is built: stack and technical decisions. */
+  engineering: LocalText[];
   /** Technology tags, e.g. ["Angular", "ASP.NET"]. Drive filter chips. */
   tech: string[];
   /** Year of completion/publication. */

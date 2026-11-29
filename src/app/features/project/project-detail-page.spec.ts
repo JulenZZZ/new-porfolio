@@ -60,10 +60,36 @@ describe('ProjectDetailPage', () => {
     });
   }
 
+  it('presents what the project does and how it is built', () => {
+    const el = setup('yourmed').nativeElement;
+    expect(el.querySelectorAll('.features li').length).toBe(5);
+    expect(el.querySelector('.engineering').textContent).toContain('.NET 8');
+  });
+
+  it('translates the new sections into Spanish', () => {
+    const el = setup('todo-list-app', 'es').nativeElement;
+    expect(el.querySelector('#features-title').textContent).toContain('Qué hace');
+    expect(el.querySelector('.features li').textContent).toContain('Registro');
+  });
+
+  it('links to the public repositories next to the live site', () => {
+    const links = [...setup('yourmed').nativeElement.querySelectorAll('.live-link .code-link')].map(
+      (a) => (a as HTMLAnchorElement).getAttribute('href'),
+    );
+    expect(links).toEqual([
+      'https://github.com/JulenZZZ/MedicalAppointmentAPP',
+      'https://github.com/JulenZZZ/MedicalAppointmentAPI',
+    ]);
+  });
+
+  it('shows no code link for a private repository', () => {
+    expect(setup('todo-list-app').nativeElement.querySelector('.code-link')).toBeNull();
+  });
+
   it('renders each description paragraph separately', () => {
     const paragraphs = setup('yourmed').nativeElement.querySelectorAll('.description p');
     expect(paragraphs.length).toBe(2);
-    expect(paragraphs[1].textContent).toContain('Built with Angular');
+    expect(paragraphs[1].textContent).toContain('demo project');
   });
 
   it('hides the arrow-key hint when there is a single image', () => {
@@ -121,9 +147,9 @@ describe('ProjectDetailPage', () => {
     expect(seoSpy.build.calls.mostRecent().args[0].canonical).toContain('/es/portfolio/yourmed');
   });
 
-  it('shows no live link for a project without a website', () => {
+  it('shows no website button for a project without a website', () => {
     const fixture = setup('job-portal');
-    expect(fixture.nativeElement.querySelector('.live-link')).toBeNull();
+    expect(fixture.nativeElement.querySelector('.live-link .btn-primary')).toBeNull();
   });
 
   /* TODO(web de Job Portal): descomentar al añadir `links.live` a job-portal

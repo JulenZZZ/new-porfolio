@@ -14,6 +14,8 @@ export const projectsPl: Project[] = projectsEn.map((project) => ({
   role: { ...project.role },
   thumbnailAlt: { ...project.thumbnailAlt },
   tech: [...project.tech],
+  features: project.features.map((item) => ({ ...item })),
+  engineering: project.engineering.map((item) => ({ ...item })),
   images: project.images.map((image) => ({ ...image, alt: { ...image.alt } })),
   links: { ...project.links },
 }));

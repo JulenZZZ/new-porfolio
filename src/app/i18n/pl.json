@@ -79,6 +79,11 @@
     "results_other": "{{count}} projekty"
   },
   "project": {
+    "featuresTitle": "Co potrafi",
+    "engineeringTitle": "Jak jest zbudowany",
+    "codeApp": "Kod front-endu",
+    "codeApi": "Kod API",
+    "codeSource": "Kod źródłowy",
     "back": "← Wróć do portfolio",
     "visitSite": "Odwiedź stronę ↗",
     "techTitle": "Stos technologiczny",
@@ -96,6 +101,25 @@
     "notFoundBody": "Ten projekt nie istnieje lub został przeniesiony."
   },
   "contact": {
+    "form": {
+      "title": "Wyślij wiadomość",
+      "name": "Imię i nazwisko",
+      "email": "E-mail",
+      "message": "Wiadomość",
+      "nameError": "Podaj imię (co najmniej 2 znaki).",
+      "emailError": "Podaj poprawny adres e-mail.",
+      "messageError": "Napisz co najmniej 10 znaków.",
+      "privacy": "Imię, e-mail i wiadomość służą tylko do udzielenia odpowiedzi. Przetwarzają je Vercel (hosting) i Resend (wysyłka e-maili).",
+      "send": "Wyślij wiadomość",
+      "sending": "Wysyłanie…",
+      "fallback": "Wyślij e-mailem",
+      "result": {
+        "sent": "Wiadomość wysłana. Dziękuję, wkrótce odpiszę.",
+        "invalid": "Sprawdź formularz i spróbuj ponownie.",
+        "rate_limited": "Zbyt wiele wiadomości. Spróbuj ponownie później.",
+        "failed": "Nie udało się wysłać wiadomości."
+      }
+    },
     "eyebrow": "Kontakt",
     "title": "Skontaktuj się",
     "lead": "Najszybciej odpowiadam na e-mail — zwykle w ciągu jednego dnia.",

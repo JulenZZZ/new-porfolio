@@ -79,6 +79,11 @@
     "results_other": "{{count}} projects"
   },
   "project": {
+    "featuresTitle": "What it does",
+    "engineeringTitle": "How it's built",
+    "codeApp": "Front-end code",
+    "codeApi": "API code",
+    "codeSource": "Source code",
     "back": "← Back to portfolio",
     "visitSite": "Visit website ↗",
     "techTitle": "Tech stack",
@@ -96,6 +101,25 @@
     "notFoundBody": "This project does not exist or has been moved."
   },
   "contact": {
+    "form": {
+      "title": "Send me a message",
+      "name": "Name",
+      "email": "Email",
+      "message": "Message",
+      "nameError": "Enter your name (at least 2 characters).",
+      "emailError": "Enter a valid email address.",
+      "messageError": "Write at least 10 characters.",
+      "privacy": "Your name, email and message are used only to reply to you. They are processed by Vercel (hosting) and Resend (email delivery).",
+      "send": "Send message",
+      "sending": "Sending…",
+      "fallback": "Send it by email instead",
+      "result": {
+        "sent": "Message sent. Thank you, I will reply soon.",
+        "invalid": "Please check the form and try again.",
+        "rate_limited": "Too many messages. Please try again later.",
+        "failed": "The message could not be sent."
+      }
+    },
     "eyebrow": "Contact",
     "title": "Let's get in touch",
     "lead": "The fastest way to reach me is email — I usually reply within a day.",

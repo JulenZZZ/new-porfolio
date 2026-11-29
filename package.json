@@ -8,6 +8,7 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "lint": "ng lint",
+    "test:api": "node --experimental-strip-types --test tests/api/contact.test.mjs",
     "export-routes": "node scripts/export-routes.mjs",
     "verify:seo": "node scripts/prerender-check.mjs"
   },

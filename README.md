@@ -5,7 +5,7 @@ Portfolio website of Julen Zulaika, full-stack developer based in Kraków.
 **Live:** [www.jzulaika.com](https://www.jzulaika.com)
 
 Built with Angular 20 (standalone components), prerendered to static HTML and
-deployed on Vercel. There is no backend.
+deployed on Vercel. The only server code is the contact form function.
 
 ## Features
 
@@ -49,6 +49,7 @@ The dev server runs at <http://localhost:4200>.
 | `npm run watch`         | Development build in watch mode                                  |
 | `npm test`              | Run the unit tests in watch mode                                 |
 | `npm run lint`          | Run ESLint                                                       |
+| `npm run test:api`      | Test the contact function (no email is sent)                     |
 | `npm run export-routes` | Regenerate `prerender-routes.txt` and `public/sitemap.xml`       |
 | `npm run verify:seo`    | Check the SEO tags of every prerendered page (build first)       |
 
@@ -77,7 +78,9 @@ src/
     i18n/       UI strings (pl/en/es.json), localized routes, translation loader
   styles/       Design tokens, base styles and fonts, utility classes
   testing/      Shared test providers
+api/            Vercel Function for the contact form
 scripts/        Route/sitemap generator and SEO check
+tests/api/      Tests for the function
 public/         Static assets: fonts, images, sitemap, robots.txt
 ```
 
@@ -114,12 +117,39 @@ provide it for the `DATA_PROVIDER` token.
 2. Put local images in `public/projects/`. Give each gallery image its `width`
    and `height` so the frame matches it (otherwise it is cropped to 16:10). Use
    a smaller file for the card `thumbnail`.
-3. Set `links.live` to show the "Visit website" button. Set `featured` to list it
+3. Fill `features` and `engineering` with facts about the project. Set
+   `links.live` for the "Visit website" button and `links.code` for public
+   repositories. Set `featured` to list it
    on the home page (the tests expect exactly three featured projects).
 4. Update the tests that list the projects, their order and their links.
 5. Run `npm run export-routes` and **commit** `prerender-routes.txt` and
    `public/sitemap.xml`. Vercel only runs `npm run build`, so a route missing
    from the committed file is not prerendered.
+
+## Contact form
+
+The form on the contact page posts to [`api/contact.ts`](api/contact.ts), which
+validates the data on the server and emails it through
+[Resend](https://resend.com). Nothing is stored.
+
+Set these variables in Vercel (Project Settings, Environment Variables) and
+redeploy. Never commit them or put them in Angular code.
+
+| Variable             | Required | Description                                      |
+| -------------------- | -------- | ------------------------------------------------ |
+| `RESEND_API_KEY`     | Yes      | API key from Resend                              |
+| `CONTACT_TO_EMAIL`   | Yes      | Inbox that receives the messages                 |
+| `CONTACT_FROM_EMAIL` | No       | Sender on a domain verified in Resend            |
+
+Without a verified domain, the default sender `onboarding@resend.dev` only
+delivers to the email address of your Resend account.
+
+Spam protection is a hidden honeypot field plus a limit of five messages per
+client every ten minutes. The limit lives in memory, so it is best effort; add a
+Vercel Firewall rate-limit rule if abuse appears.
+
+`npm start` does not run functions: locally the form shows its error state with
+the email fallback.
 
 ## Testing
 
@@ -136,11 +166,12 @@ On every push and pull request to `main`, GitHub Actions
 ([`ci.yml`](.github/workflows/ci.yml)) runs:
 
 1. Route and sitemap generation
-2. Type check (app and tests)
+2. Type check (app, tests and function)
 3. Lint
-4. Unit tests
-5. Production build
-6. SEO check
+4. Contact function tests
+5. Unit tests
+6. Production build
+7. SEO check
 
 Vercel deploys the static output. It runs independently from CI, so a failing
 check does not by itself block a deployment.

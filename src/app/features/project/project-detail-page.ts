@@ -12,7 +12,7 @@ import { LanguageService } from '../../core/language.service';
 import { SeoService } from '../../core/seo.service';
 import { PortfolioService } from '../../services/portfolio.service';
 import { textIn } from '../../models/lang';
-import { ProjectImage } from '../../models/project';
+import { CodeLink, ProjectImage } from '../../models/project';
 import { pageUrl, projectUrl } from '../../i18n/routes.i18n';
 import { environment } from '../../../environments/environment';
 import { CtaBlock } from '../../shared/cta-block';
@@ -38,15 +38,47 @@ const siteUrl = environment.siteUrl;
         <header class="masthead" appReveal>
           <p class="eyebrow">{{ yearRole(p.year, roleText()) }}</p>
           <h1>{{ p.title }}</h1>
-          @if (p.links.live; as live) {
+          @if (p.links.live || p.links.code) {
             <p class="live-link">
-              <a class="btn-primary" [href]="live" target="_blank" rel="noopener noreferrer">{{
-                t('project.visitSite')
-              }}</a>
+              @if (p.links.live; as live) {
+                <a class="btn-primary" [href]="live" target="_blank" rel="noopener noreferrer">{{
+                  t('project.visitSite')
+                }}</a>
+              }
+              @for (repo of p.links.code; track repo.url) {
+                <a class="btn-ghost code-link" [href]="repo.url" target="_blank" rel="noopener noreferrer">{{
+                  t(codeLabel(repo.kind))
+                }}</a>
+              }
             </p>
           }
           <p class="lead">{{ tagline() }}</p>
         </header>
+
+        <section class="description" aria-labelledby="desc-title" appReveal>
+          <h2 id="desc-title" class="visually-hidden">{{ p.title }}</h2>
+          @for (paragraph of paragraphs(); track $index) {
+            <p>{{ paragraph }}</p>
+          }
+        </section>
+
+        <section class="features" aria-labelledby="features-title" appReveal>
+          <h2 id="features-title">{{ t('project.featuresTitle') }}</h2>
+          <ol>
+            @for (item of features(); track $index) {
+              <li>{{ item }}</li>
+            }
+          </ol>
+        </section>
+
+        <section class="engineering" aria-labelledby="engineering-title" appReveal>
+          <h2 id="engineering-title">{{ t('project.engineeringTitle') }}</h2>
+          <ul>
+            @for (item of engineering(); track $index) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
 
         <section class="tech" aria-labelledby="tech-title" appReveal>
           <h2 id="tech-title">{{ t('project.techTitle') }}</h2>
@@ -55,13 +87,6 @@ const siteUrl = environment.siteUrl;
               <li>{{ tech }}</li>
             }
           </ul>
-        </section>
-
-        <section class="description" aria-labelledby="desc-title" appReveal>
-          <h2 id="desc-title" class="visually-hidden">{{ p.title }}</h2>
-          @for (paragraph of paragraphs(); track $index) {
-            <p>{{ paragraph }}</p>
-          }
         </section>
 
         <section class="gallery-wrap" aria-labelledby="gallery-title" appReveal>
@@ -164,6 +189,9 @@ const siteUrl = environment.siteUrl;
       margin: var(--space-3) 0 var(--space-6);
     }
     .live-link {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
       margin-bottom: var(--space-8);
     }
     .lead {
@@ -226,6 +254,35 @@ const siteUrl = environment.siteUrl;
       margin-top: var(--space-6);
       padding-top: var(--space-6);
       border-top: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .features ol,
+    .engineering ul {
+      display: grid;
+      gap: var(--space-3);
+      list-style: none;
+      padding: 0;
+    }
+    .features ol {
+      counter-reset: feature;
+    }
+    .features li {
+      counter-increment: feature;
+      display: flex;
+      gap: var(--space-4);
+      padding: var(--space-4) var(--space-5);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+    }
+    .features li::before {
+      content: counter(feature, decimal-leading-zero);
+      font-family: var(--font-mono);
+      color: var(--teal-deep);
+    }
+    .engineering li {
+      padding-left: var(--space-5);
+      border-left: 2px solid var(--teal);
       color: var(--muted);
     }
     .hint {
@@ -339,6 +396,12 @@ export class ProjectDetailPage {
     const p = this.project();
     return p ? textIn(this.effLang(), p.description) : '';
   });
+  protected readonly features = computed(() =>
+    (this.project()?.features ?? []).map((item) => textIn(this.effLang(), item)),
+  );
+  protected readonly engineering = computed(() =>
+    (this.project()?.engineering ?? []).map((item) => textIn(this.effLang(), item)),
+  );
   /** `\n\n` in the data separates paragraphs. */
   protected readonly paragraphs = computed(() => this.description().split('\n\n'));
   protected readonly roleText = computed(() => {
@@ -409,6 +472,10 @@ export class ProjectDetailPage {
 
   protected yearRole(year: number, role: string): string {
     return `${year} · ${role}`;
+  }
+
+  protected codeLabel(kind: CodeLink['kind']): string {
+    return { app: 'project.codeApp', api: 'project.codeApi', source: 'project.codeSource' }[kind];
   }
 
   /** Frame matches the screenshot so nothing is cropped; 16:10 if unsized. */

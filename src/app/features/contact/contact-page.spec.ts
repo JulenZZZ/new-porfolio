@@ -28,8 +28,9 @@ describe('ContactPage', () => {
     fixture.detectChanges();
   });
 
-  it('has no <form> element', () => {
-    expect(fixture.nativeElement.querySelector('form')).toBeNull();
+  it('offers the contact form and keeps the email link as an alternative', () => {
+    expect(fixture.nativeElement.querySelector('app-contact-form form')).toBeTruthy();
+    expect(fixture.nativeElement.querySelector('.big-mail')).toBeTruthy();
   });
 
   it('renders a big mailto CTA with per-language subject', () => {

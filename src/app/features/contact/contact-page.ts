@@ -13,17 +13,18 @@ import { textIn } from '../../models/lang';
 import { pageUrl } from '../../i18n/routes.i18n';
 import { environment } from '../../../environments/environment';
 import { RevealDirective } from '../../shared/reveal.directive';
+import { ContactForm } from './contact-form';
 import { TranslateService } from '@ngx-translate/core';
 
 const siteUrl = environment.siteUrl;
 
 /** Contact page: big mailto CTA (per-language subject), copy-email button
- *  with aria-live confirmation, LinkedIn/GitHub cards, CV link,
- *  availability note. NO <form> — a form that cannot submit is dishonest UX. */
+ *  with aria-live confirmation, contact form (serverless function),
+ *  LinkedIn/GitHub cards, CV link and availability note. */
 @Component({
   selector: 'app-contact-page',
   standalone: true,
-  imports: [RevealDirective],
+  imports: [RevealDirective, ContactForm],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="contact">
@@ -44,6 +45,11 @@ const siteUrl = environment.siteUrl;
             {{ t('contact.copied') }}
           }
         </p>
+      </section>
+
+      <section class="message-form" aria-labelledby="form-title" appReveal>
+        <h2 id="form-title">{{ t('contact.form.title') }}</h2>
+        <app-contact-form [mailtoHref]="mailtoHref()" />
       </section>
 
       <section class="connect" aria-labelledby="connect-title" appReveal>
@@ -110,6 +116,9 @@ const siteUrl = environment.siteUrl;
         display: flex;
         flex-wrap: wrap;
         gap: 0.75rem;
+      }
+      .message-form h2 {
+        margin-bottom: var(--space-4);
       }
       .btn-primary,
       .btn-ghost {

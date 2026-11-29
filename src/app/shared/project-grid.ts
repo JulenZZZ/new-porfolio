@@ -32,6 +32,11 @@ import { PlaceholderArt } from './placeholder-art';
           <div class="project-card__content">
             <h3>{{ project.title }}</h3>
             <p>{{ textIn(lang(), project.tagline) }}</p>
+            <ul class="project-card__tech">
+              @for (tech of project.tech; track tech) {
+                <li>{{ tech }}</li>
+              }
+            </ul>
           </div>
         </article>
       }
@@ -72,6 +77,24 @@ import { PlaceholderArt } from './placeholder-art';
         width: 100%;
         max-width: 100%; /* Evita que la tarjeta se desborde */
         overflow: hidden;
+      }
+
+      .project-card__tech {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin-top: var(--space-3);
+        padding: 0;
+        list-style: none;
+      }
+
+      .project-card__tech li {
+        padding: var(--space-1) var(--space-3);
+        border: 1px solid var(--line);
+        border-radius: var(--radius-pill);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--muted);
       }
 
       .project-card__link {

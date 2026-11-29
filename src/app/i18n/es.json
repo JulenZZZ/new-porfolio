@@ -79,6 +79,11 @@
     "results_other": "{{count}} proyectos"
   },
   "project": {
+    "featuresTitle": "Qué hace",
+    "engineeringTitle": "Cómo está construido",
+    "codeApp": "Código del frontend",
+    "codeApi": "Código de la API",
+    "codeSource": "Código fuente",
     "back": "← Volver al portfolio",
     "visitSite": "Visitar la web ↗",
     "techTitle": "Tecnologías",
@@ -96,6 +101,25 @@
     "notFoundBody": "Este proyecto no existe o se ha movido."
   },
   "contact": {
+    "form": {
+      "title": "Envíame un mensaje",
+      "name": "Nombre",
+      "email": "Correo electrónico",
+      "message": "Mensaje",
+      "nameError": "Escribe tu nombre (al menos 2 caracteres).",
+      "emailError": "Escribe un correo válido.",
+      "messageError": "Escribe al menos 10 caracteres.",
+      "privacy": "Tu nombre, correo y mensaje se usan solo para responderte. Los procesan Vercel (alojamiento) y Resend (envío del correo).",
+      "send": "Enviar mensaje",
+      "sending": "Enviando…",
+      "fallback": "Enviarlo por correo",
+      "result": {
+        "sent": "Mensaje enviado. Gracias, te responderé pronto.",
+        "invalid": "Revisa el formulario e inténtalo de nuevo.",
+        "rate_limited": "Demasiados mensajes. Inténtalo más tarde.",
+        "failed": "No se ha podido enviar el mensaje."
+      }
+    },
     "eyebrow": "Contacto",
     "title": "Hablemos",
     "lead": "La forma más rápida de contactarme es por correo: suelo responder en un día.",
