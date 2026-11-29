@@ -50,13 +50,13 @@
 }
 
 .btn-primary {
-  background: var(--ember);
-  border-color: var(--ember);
+  background: var(--cta-bg);
+  border-color: var(--cta-bg);
   color: #ffffff;
 
   &:hover {
-    background: var(--teal-deep);
-    border-color: var(--teal-deep);
+    background: var(--cta-hover);
+    border-color: var(--cta-hover);
     color: #fff;
   }
 }

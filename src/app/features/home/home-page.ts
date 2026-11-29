@@ -283,7 +283,7 @@ const siteUrl = environment.siteUrl;
         font-weight: 600;
       }
       .btn-primary {
-        background: var(--ember, #e16541);
+        background: var(--cta-bg);
         color: #fff;
       }
       .btn-ghost {
@@ -301,7 +301,10 @@ const siteUrl = environment.siteUrl;
         border-top: 1px solid var(--line, rgba(255, 255, 255, 0.15));
       }
       .sticky-cta a {
-        flex: 1;
+        /* Width follows each label (the email is the longest one). */
+        flex: 1 1 auto;
+        padding: 0 0.5rem;
+        white-space: nowrap;
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -309,10 +312,11 @@ const siteUrl = environment.siteUrl;
         border-radius: 999px;
         text-decoration: none;
         font-weight: 600;
-        font-size: 0.9375rem;
+        /* Scales down on narrow phones so both labels stay on one line. */
+        font-size: clamp(0.6875rem, 3.5vw, 0.9375rem);
       }
       .sticky-mail {
-        background: var(--ember, #e16541);
+        background: var(--cta-bg);
         color: #fff;
       }
       .sticky-portfolio {

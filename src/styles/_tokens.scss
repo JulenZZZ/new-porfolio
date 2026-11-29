@@ -12,7 +12,11 @@
   --line: rgb(22 26 29 / 10%); /* hairlines, borders */
   --teal: #1d809f; /* brand accent: links, active states */
   --teal-deep: #14667e; /* hover, body-size links (AA on light) */
-  --ember: #e16541; /* sparing: CTA fill, active markers */
+  --ember: #e16541; /* sparing: accents, active markers (not behind text) */
+  /* Filled buttons, same in both themes: white text needs >= 4.5:1.
+     #b84a28 = 5.2:1, hover #14667e = 6.5:1. */
+  --cta-bg: #b84a28;
+  --cta-hover: #14667e;
   --gold: #ecb807; /* sparing: highlights, availability dot */
   --dark-bg: #101415; /* footer + contact finale contrast */
   --dark-ink: #f2f4f3;

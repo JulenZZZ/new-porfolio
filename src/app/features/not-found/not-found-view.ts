@@ -62,7 +62,7 @@ const siteUrl = environment.siteUrl;
         font-weight: 600;
       }
       .btn-primary {
-        background: var(--ember, #e16541);
+        background: var(--cta-bg);
         color: #fff;
       }
       .btn-ghost {

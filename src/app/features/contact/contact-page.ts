@@ -124,7 +124,7 @@ const siteUrl = environment.siteUrl;
         cursor: pointer;
       }
       .btn-primary {
-        background: var(--ember, #e16541);
+        background: var(--cta-bg);
         color: #fff;
         border: none;
       }
