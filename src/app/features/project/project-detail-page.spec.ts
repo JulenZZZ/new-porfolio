@@ -119,7 +119,7 @@ describe('ProjectDetailPage', () => {
 
   const liveSites = [
     ['yourmed', 'https://yourmed-phi.vercel.app/'],
-    ['todo-list-app', 'https://to-do-list-app-angular-frontend.vercel.app/'],
+    ['todo-list-app', 'https://www.todolistapp.dev/'],
     ['choreographer-website', 'https://www.choreografkrakow.pl/'],
   ];
 

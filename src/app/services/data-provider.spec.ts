@@ -194,7 +194,7 @@ export function describeDataProviderContract(name: string, create: () => DataPro
         );
         expect(live).toEqual({
           yourmed: 'https://yourmed-phi.vercel.app/',
-          'todo-list-app': 'https://to-do-list-app-angular-frontend.vercel.app/',
+          'todo-list-app': 'https://www.todolistapp.dev/',
           'choreographer-website': 'https://www.choreografkrakow.pl/',
           'job-portal': undefined,
         });

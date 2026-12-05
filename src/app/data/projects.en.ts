@@ -186,7 +186,7 @@ export const projectsEn: Project[] = [
       },
     ],
     links: {
-      live: 'https://to-do-list-app-angular-frontend.vercel.app/',
+      live: 'https://www.todolistapp.dev/',
     },
     featured: true,
   },
