@@ -22,6 +22,6 @@ export interface Profile {
   cvUrl: string;
   /** Contact email address (without `mailto:` prefix). */
   email: string;
-  /** External social profiles (LinkedIn, GitHub). */
+  /** External social profiles (LinkedIn, GitHub, Fiverr). */
   socials: SocialLink[];
 }

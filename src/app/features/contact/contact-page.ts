@@ -20,7 +20,7 @@ const siteUrl = environment.siteUrl;
 
 /** Contact page: big mailto CTA (per-language subject), copy-email button
  *  with aria-live confirmation, contact form (serverless function),
- *  LinkedIn/GitHub cards, CV link and availability note. */
+ *  LinkedIn/GitHub/Fiverr cards, CV link and availability note. */
 @Component({
   selector: 'app-contact-page',
   standalone: true,
@@ -231,9 +231,9 @@ export class ContactPage implements OnInit {
       title: { pl: 'Kontakt', en: 'Contact', es: 'Contacto' }[lang] + ' · Julen Zulaika',
       description:
         {
-          pl: 'Kontakt: Julen Zulaika, programista full-stack w Krakowie. E-mail, LinkedIn, GitHub i CV.',
-          en: 'Contact Julen Zulaika, full-stack developer in Kraków. Email, LinkedIn, GitHub and CV.',
-          es: 'Contacta con Julen Zulaika, desarrollador full-stack en Cracovia. Correo, LinkedIn, GitHub y CV.',
+          pl: 'Kontakt: Julen Zulaika, programista full-stack w Krakowie. E-mail, LinkedIn, GitHub, Fiverr i CV.',
+          en: 'Contact Julen Zulaika, full-stack developer in Kraków. Email, LinkedIn, GitHub, Fiverr and CV.',
+          es: 'Contacta con Julen Zulaika, desarrollador full-stack en Cracovia. Correo, LinkedIn, GitHub, Fiverr y CV.',
         }[lang],
       canonical,
       ogImage: `${siteUrl}/og-default.png`,

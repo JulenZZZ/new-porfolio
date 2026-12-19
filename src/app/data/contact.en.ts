@@ -2,7 +2,7 @@ import { Contact } from '../models/contact';
 
 /**
  * Contact data (English). Source: live site contact section
- * (julenz485@gmail.com, LinkedIn, GitHub). No public phone number exists —
+ * (julenz485@gmail.com, LinkedIn, GitHub, Fiverr). No public phone number exists —
  * `phone` stays absent until the owner provides one. No form in v1.
  */
 export const contactEn: Contact = {
@@ -14,6 +14,7 @@ export const contactEn: Contact = {
       href: 'https://www.linkedin.com/in/julen-zulaika-kerexeta/',
     },
     { kind: 'github', label: 'GitHub', href: 'https://github.com/JulenZZZ' },
+    { kind: 'fiverr', label: 'Fiverr', href: 'https://www.fiverr.com/jzulaika' },
     { kind: 'mail', label: 'Email', href: 'mailto:julenz485@gmail.com' },
   ],
   availability: {

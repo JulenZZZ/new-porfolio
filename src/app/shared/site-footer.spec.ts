@@ -23,6 +23,7 @@ describe('SiteFooter', () => {
     expect(href('Email')).toBe('mailto:julenz485@gmail.com');
     expect(href('LinkedIn')).toContain('linkedin.com/in/');
     expect(href('GitHub')).toBe('https://github.com/JulenZZZ');
+    expect(href('Fiverr')).toBe('https://www.fiverr.com/jzulaika');
   });
 
   it('shows the current year', () => {

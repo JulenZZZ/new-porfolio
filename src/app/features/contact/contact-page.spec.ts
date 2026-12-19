@@ -56,9 +56,10 @@ describe('ContactPage', () => {
     expect(live.textContent).toContain('copied to clipboard');
   }));
 
-  it('renders LinkedIn/GitHub cards, CV link and availability note', () => {
+  it('renders LinkedIn/GitHub/Fiverr cards, CV link and availability note', () => {
     const cards = fixture.nativeElement.querySelectorAll('.social-card');
-    expect(cards.length).toBe(2);
+    expect(cards.length).toBe(3);
+    expect(cards[2].getAttribute('href')).toBe('https://www.fiverr.com/jzulaika');
     expect(fixture.nativeElement.querySelector('.meta a[href*="drive.google.com"]')).toBeTruthy();
     expect(fixture.nativeElement.querySelector('.meta p').textContent).toContain(
       'open to new opportunities',

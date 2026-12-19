@@ -1,7 +1,7 @@
 import { LocalText } from './lang';
 
 /** Supported external contact channels. */
-export type SocialKind = 'linkedin' | 'github' | 'mail';
+export type SocialKind = 'linkedin' | 'github' | 'fiverr' | 'mail';
 
 /** One external contact/social link. Labels are language-neutral. */
 export interface SocialLink {

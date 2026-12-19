@@ -61,6 +61,13 @@ import { PortfolioService } from '../services/portfolio.service';
               />
             </svg>
           </a>
+          <a [href]="socialHref('fiverr')" target="_blank" rel="noopener" aria-label="Fiverr">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M5 21V12H2.5V8.5H5V7.6C5 4.6 6.9 3 9.8 3H12v3.5h-1.6c-1 0-1.5.4-1.5 1.3v.7H20V21h-3.9v-9H8.9v9zM18.05 2.6a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2z"
+              />
+            </svg>
+          </a>
         </div>
         <p class="site-footer__note">{{ 'footer.languageNote' | translate }}</p>
         <p class="site-footer__note">{{ 'footer.privacyNote' | translate }}</p>

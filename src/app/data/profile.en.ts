@@ -32,5 +32,6 @@ export const profileEn: Profile = {
       href: 'https://www.linkedin.com/in/julen-zulaika-kerexeta/',
     },
     { kind: 'github', label: 'GitHub', href: 'https://github.com/JulenZZZ' },
+    { kind: 'fiverr', label: 'Fiverr', href: 'https://www.fiverr.com/jzulaika' },
   ],
 };
